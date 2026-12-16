@@ -1,0 +1,115 @@
+/* The same contact sheet is used here and on the offline light table. */
+#folio[open] .slip{background-image:url(data:image/webp;base64,__ROLL__);background-size:900% 1300%}
+#toFolio{
+ position:absolute;right:16px;bottom:10px;min-width:91px;height:31px;
+ border:1px solid #a7fff375;border-radius:20px;
+ background:#082435de;color:#defcf8;gap:7px;
+ letter-spacing:.07em;font-size:12px;font-weight:600
+}
+#toFolio svg{color:var(--ice);width:16px;height:16px}
+#toFolio:hover{background:#103e50}
+#folio{
+ --gutter:clamp(16px,2.22vw,30px);
+ box-sizing:border-box;position:fixed;inset:0;margin:auto;padding:0;
+ background:linear-gradient(141deg,#173447 0%,#0b1d2b 55%,#102a33 100%);
+ color:#f1ffff;border:1px solid #bbfff839;overflow:hidden;
+ width:min(1000px,calc(100% - 46px));height:min(818px,calc(100% - 72px));
+ max-width:100vw;max-height:calc(100dvh - 38px);
+ border-radius:18px;box-shadow:0 30px 90px #00111bc2;
+ font-family:'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif
+}
+#folio[open]{display:flex;flex-direction:column}
+#folio::backdrop{background:#00111e93;backdrop-filter:blur(6px)}
+#folio header{
+ display:flex;align-items:center;padding:24px var(--gutter) 17px;gap:18px;flex:none
+}
+#folio header>div{display:flex;align-items:center;gap:16px}
+#folioName{font:600 24px/1.3 var(--serif);margin:0;letter-spacing:.15em;white-space:nowrap}
+#folioCount{
+ color:#a4efe9;letter-spacing:.09em;font:600 12px/1.05 'Consolas',monospace;font-variant-numeric:tabular-nums;white-space:nowrap
+}
+#folioHint{font-size:13px;letter-spacing:.066em;line-height:1.62;color:#bed5df;margin:0 0 0 auto}
+#foldFolio{width:33px;height:33px;border-radius:50%;background:#f5fffc11;border:1px solid #fff3;flex:none}
+#foldFolio:hover{background:#e1ffff22}
+#folioTopics{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));padding:0 var(--gutter) 16px;gap:6px;flex:none}
+#folioTopics button{
+ padding:10px 2px;line-height:1.1;border-radius:7px;
+ background:#d5fffb0d;border:1px solid transparent;color:#d7ebf1;letter-spacing:.04em;
+ font-size:13px;white-space:nowrap
+}
+#folioTopics button:hover{background:#d5fffb19;border-color:#ddfcfb40}
+#folioTopics button[aria-pressed=true]{background:#9bf9e8;color:#062033;font-weight:700}
+#folioStrip{
+ display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px var(--gutter) 22px;
+ overflow-y:auto;overscroll-behavior:contain;min-height:0;align-content:start;grid-auto-rows:max-content;
+ scrollbar-width:thin;scrollbar-color:#62b4b877 transparent;scroll-padding:8px
+}
+#folio .slip{position:relative;display:block;border-radius:8px;isolation:isolate;
+ overflow:hidden;aspect-ratio:16 / 9;background-color:#244357;color:#fff;text-decoration:none;
+ font-size:14px;font-weight:500;letter-spacing:.06em;
+ box-shadow:inset 0 0 0 1px #dffbff16,0 7px 12px #0001
+}
+#folio .slip:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 48%,#01131f47 68%,#00101cf0)}
+#folio .slip:after{content:'';position:absolute;inset:0;border-radius:inherit;border:1px solid #ffffff1f}
+#folio .slip:hover:after,#folio .slip[aria-current]:after{border:2px solid var(--ice)}
+#folio .slip:focus-visible{outline:2px solid #ffcd81;outline-offset:2px}
+#folio .slip span{position:absolute;display:flex;align-items:baseline;justify-content:space-between;left:11px;right:10px;bottom:10px;text-shadow:0 1px 3px #001b2b}
+#folio .slip b{font:inherit}
+#folio .slip time{font:12px 'Consolas',monospace;color:#dbf3f2;letter-spacing:.05em}
+@media(max-width:938px){
+ #folio{width:calc(100% - 32px)}
+ #folioTopics{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #folioStrip{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+}
+@media(max-width:665px){
+ #folio{width:calc(100% - 20px);height:calc(100% - 32px);border-radius:14px;--gutter:13px}
+ #folioStrip{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ #folio header{padding:17px var(--gutter) 13px;gap:8px 0;flex-wrap:wrap}
+ #folioName{font-size:20px}
+ #folioHint{font-size:12px;order:3;flex-basis:100%}
+ #foldFolio{margin-left:auto}
+ #folioTopics{padding-bottom:8px;gap:4px}
+ #folioTopics button{font-size:12px;letter-spacing:0;height:34px;padding:0}
+ #folio .slip{font-size:13px}
+ #folio .slip span{bottom:8px;left:8px;right:7px}
+ #folio .slip time{font-size:10px}
+}
+@media(max-width:450px){
+ #folioTopics button{font-size:11.5px}
+ #folio .slip{font-size:12px;letter-spacing:.01em}
+ #folio .slip span{bottom:6px}
+ #folio .slip time{letter-spacing:0}
+}
+@media(max-width:369px){
+ #folio{--gutter:9px}
+ #folio .slip time{display:none}
+ #folioTopics button{font-size:10.7px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #folio{width:calc(100vw - 24px);height:calc(100dvh - 18px);max-height:none;--gutter:15px}
+  #toFolio{top:11px;bottom:auto;right:54px;height:32px}
+ #folio header{padding-top:10px;padding-bottom:9px}
+ #folioName{font-size:19px}
+ #folioHint{display:none}
+ #foldFolio{margin-left:auto}
+ #folioTopics{padding-bottom:6px;grid-template-columns:repeat(8,minmax(0,1fr))}
+ #folioTopics button{font-size:min(1.83vw,12px);padding:7px 0;letter-spacing:0}
+ #folioStrip{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+ #folio .slip{font-size:12px}
+ #folio .slip time{display:none}
+}
+@media(max-height:520px) and (max-width:628px) and (orientation:landscape){
+ #folioStrip{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #folioTopics{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #folioTopics button{font-size:11px;height:27px;padding:0}
+ #folio .slip{letter-spacing:.01em}
+}
+@media(max-height:520px) and (max-width:442px) and (orientation:landscape){
+ #folioStrip{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(forced-colors:active){
+ #folio .slip,#folioTopics button{border:1px solid ButtonText}
+ #folio .slip span{background:Canvas}
+ #folioTopics button[aria-pressed=true]{border-color:Highlight}
+}
+

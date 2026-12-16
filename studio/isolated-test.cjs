@@ -1,0 +1,126 @@
+// Run the one-file edition in a new offline directory without any of the
+// source, photos, companion trip logs, scripts or media files beside it.
+const {pathToFileURL}=require('node:url')
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{createHash}=require('node:crypto')
+if(!process.argv[2])require('./build.cjs')
+const input=fs.readFileSync(process.argv[2]||'海上都市.html')
+const sha256=createHash('sha256').update(input).digest('hex')
+const folder=path.join(__dirname,'review','isolated',sha256.slice(0,16))
+fs.mkdirSync(folder,{recursive:true})
+const file=path.join(folder,'海上都市 离线副本.html')
+if(!fs.existsSync(file))fs.writeFileSync(file,input,{flag:'wx'})
+assert.deepEqual(fs.readdirSync(folder),[path.basename(file)])
+assert.ok(input.equals(fs.readFileSync(file)))
+console.log(input.length,'bytes SHA256',sha256)
+require('./browser.cjs')(async desktop=>{
+ const browser=desktop.context().browser()
+ const context=await browser.newContext({hasTouch:true,isMobile:true,deviceScaleFactor:1.25,acceptDownloads:true,
+   viewport:{width:390,height:844},locale:'zh-CN',offline:true})
+ const p=await context.newPage(),errors=[],calls=[]
+ p.setDefaultTimeout(17000)
+ p.on('pageerror',e=>errors.push(String(e)))
+ p.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
+ const expected=[...input.toString('utf8').replace(/\r\n?/g,'\n').matchAll(/<script [^>]*data-boarding="[^"]*"[^>]*>([\s\S]*?)<\/script>/g)].map(m=>"'use strict';\n"+m[1])
+ assert.ok(expected.length>0)
+ // Compare each temporary script byte for byte to its source in the one HTML.
+ // A missing, extra, mis-typed, unreleased or substituted URL is a failure.
+ await p.addInitScript(()=>{
+   const create=URL.createObjectURL,revoke=URL.revokeObjectURL
+   const code=window.scriptInventory=new Map()
+   URL.createObjectURL=function(data){
+     const url=create.call(this,data)
+     if(data.type?.startsWith('text/javascript'))code.set(url,{text:data.text(),released:false})
+     return url
+   }
+   URL.revokeObjectURL=function(url){
+     if(code.has(url))code.get(url).released=true
+     return revoke.call(this,url)
+   }
+ })
+ const scripts=[]
+ p.on('request',r=>{
+   if(r.url().startsWith('blob:')&&r.resourceType()==='script')scripts.push(r.url())
+   else if(!r.url().startsWith('data:'))calls.push(r.url())
+ })
+ const url=pathToFileURL(file).href
+ await p.goto(url,{timeout:110000})
+ await p.waitForFunction(()=>window.ready,null,{timeout:93000})
+ assert(await p.evaluate(()=>matchMedia('(pointer:coarse)').matches))
+ const tap=q=>p.locator(q).tap()
+ const pose=()=>p.evaluate(()=>({kind:voyage.trip?.kind,seat:seating.current()?.id,
+   car:seating.current()?.car,mode,lens:voyage.trip?.lens,i:voyage.trip?.index,paused}))
+ const shot=async name=>{await p.waitForTimeout(460);await p.screenshot({path:__dirname+'/review/mobile-'+name+'.jpg',quality:94})}
+ await p.waitForTimeout(900)
+ await tap('#play')
+ assert.ok((await pose()).paused)
+ await p.locator('#dock .mode').nth(1).tap()
+ await tap('#chooseSeat')
+ await tap('#seatCars [data-car="3"]')
+ await tap('#seatLayout [data-id="14D"]')
+ assert.equal((await pose()).seat,'14D')
+ assert.equal((await pose()).car,3)
+ const [saved]=await Promise.all([p.waitForEvent('download'),tap('#keepsake')])
+ assert(saved.suggestedFilename().includes('04车14D'))
+ await shot('window')
+ for(const width of [320,360,375,383,390,414,470]){
+   await p.setViewportSize({width,height:844})
+   const overflow=await p.locator('#views').evaluate(b=>b.scrollWidth-b.clientWidth)
+   assert.ok(overflow<=1,'inaccessible ticket control at '+width+'px with '+overflow+'px overhang')
+   if(width===320)await shot('small')
+ }
+ await p.setViewportSize({width:390,height:844})
+ await tap('#guideToggle')
+ await p.locator('#districts button').nth(0).tap()
+ await tap('[data-dest="metro"]')
+ assert.equal((await pose()).kind,'metro')
+ await p.getByRole('button',{name:'车内',exact:true}).tap()
+ await tap('#chooseSeat')
+ await tap('#seatCars [data-car="5"]')
+ await tap('#seatLayout [data-id="08B"]')
+ assert.equal((await pose()).car,5)
+ assert.equal((await pose()).seat,'08B')
+ await shot('rail')
+ await p.getByRole('button',{name:'起身',exact:true}).tap()
+ assert.equal((await pose()).seat,undefined)
+ await tap('#guideToggle')
+ await p.locator('#districts button').nth(3).tap()
+ await tap('[data-dest="open"]')
+ await tap('#collection')
+ await p.waitForFunction(()=>[...document.querySelectorAll('#watchbook nav img')].every(i=>i.complete&&i.naturalWidth>48))
+ const pictures=p.locator('#watchbook nav button')
+ assert.equal(await pictures.count(),8)
+ await pictures.nth(7).tap()
+ assert.equal((await pose()).i,7)
+ await shot('silver')
+ await tap('#guideToggle')
+ await p.locator('#districts button').nth(3).tap()
+ await tap('[data-dest="response"]')
+ await p.getByRole('button',{name:'航拍',exact:true}).tap()
+ await tap('#toIsland')
+ assert.equal((await pose()).lens,'aerial')
+ await tap('#toMerge')
+ await p.getByRole('button',{name:'机坪',exact:true}).tap()
+ await tap('#timetable')
+ await p.locator('#dispatch nav button').nth(3).tap()
+ await p.locator('[data-craft="11"] .quick button').last().tap()
+ assert.equal((await pose()).lens,'transfer')
+ assert.equal((await pose()).i,11)
+ await p.setViewportSize({width:844,height:390})
+ await tap('#play')
+ await p.waitForTimeout(840)
+ assert.equal((await pose()).paused,false)
+ await shot('handoff')
+ assert.deepEqual(errors,[])
+ assert.equal(scripts.length,expected.length)
+ const inventory=await p.evaluate(async()=>Promise.all([...window.scriptInventory].map(async([url,b])=>[url,await b.text,b.released])))
+ assert.deepEqual(inventory.map(r=>r[0]),scripts)
+ for(let i=0;i<expected.length;i++){
+   assert.ok(inventory[i][1]===expected[i],'Embedded stage '+i+' changed')
+   assert.ok(inventory[i][2],'Unreleased stage '+i)
+ }
+ assert.deepEqual(calls,[url])
+ console.log('Verified and released',scripts.length,'embedded script URLs against exact HTML stages.')
+ console.log('Single HTML inspected under file://, offline touch mode. Only one local document request.')
+ console.log('Touch passed at 390 × 844 and 844 × 390: both seat plans, print, guide, 8 inline views, trip, merge, ward, pause, resume.')
+ await context.close()
+})

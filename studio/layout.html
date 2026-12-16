@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0a6ea9">
+<title>海上都市 · 蔚蓝之心 4604 ｜ 海湾纪行</title>
+<style>
+*{box-sizing:border-box} :root{--edge:clamp(22px,3.05vw,66px);--top:clamp(26px,4.3vh,62px);--paper:#fffefa;--serif:'Noto Serif SC','Songti SC','SimSun','STSong',serif}
+body{font-family:'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;font-weight:500;color:white;margin:0;background:#207ac6;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+canvas,#veil,#hud,#boot,#whiteout{position:fixed;inset:0;width:100%;height:100%}
+canvas{display:block;touch-action:none;cursor:grab;outline:none}canvas:active{cursor:grabbing}
+#veil{pointer-events:none}
+#veil,#hud{transition:opacity .55s;pointer-events:none}
+.clean #hud,.clean #veil{opacity:0;visibility:hidden}
+#hud>*{pointer-events:auto}
+button{appearance:none;cursor:pointer;font:inherit;letter-spacing:inherit;background:none;color:inherit;padding:0;border:0;display:inline-flex;align-items:center;justify-content:center;transition:background .2s,transform .22s,color .2s,box-shadow .22s}
+button:focus-visible{outline:2px solid #ffd68e;outline-offset:4px}
+svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button:active{transform:scale(.94)}
+#signature,#tools,#dock,#route,#playback{position:absolute;display:flex;align-items:center}
+#signature img{object-fit:contain;filter:drop-shadow(0 1px 2px #3e1c7c66) drop-shadow(0 0 5px #d6f8ff77)}
+#signature{top:calc(var(--top) - 3px);left:var(--edge);gap:15px;filter:drop-shadow(0 1px 7px #13558966);pointer-events:none}
+#signature img{width:54px;height:54px}
+h1{margin:0;font:700 29px/1.2 var(--serif);letter-spacing:.19em}
+#signature small{display:block;font:600 11px "Microsoft YaHei",sans-serif;letter-spacing:.19em;margin:6px 0 0 1px}
+#tools{top:var(--top);right:var(--edge);gap:10px}
+.glass,.round{box-shadow:0 4px 20px #08314a1f,inset 0 1px 0 #ffffff17;border:1px solid #ffffff63;background:#06396159;-webkit-backdrop-filter:blur(18px) saturate(128%);backdrop-filter:blur(18px) saturate(128%)}
+.round{border-radius:50%;width:42px;height:42px;position:relative}
+.round svg{width:20px;height:20px}
+.round.selected{background:var(--paper);color:#075576}
+[data-tip]{position:relative}
+@media (hover:hover){
+ button:hover:not(.mode):not(.stop):not(.primary){background:#ffffff42}
+ .round.selected:hover{background:#fff}
+ [data-tip]:after{content:attr(data-tip);position:absolute;text-align:center;top:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(-4px);transition:opacity .2s ease .12s,transform .24s ease;opacity:0;pointer-events:none;background:#082e47d9;border-radius:7px;color:white;white-space:nowrap;padding:7px 10px;font:500 11px 'Segoe UI','Microsoft YaHei',sans-serif;letter-spacing:.05em}
+ [data-tip]:hover:after{opacity:1;transform:translateX(-50%)}
+ #playback [data-tip]:after,#dock [data-tip]:after{top:auto;bottom:calc(100% + 12px)}
+ #tools button:last-child:after{left:auto;right:0;transform:none}
+}
+#dock,#playback,#route{bottom:calc(var(--top) + env(safe-area-inset-bottom));height:58px}
+#dock{left:50%;transform:translateX(-50%);border-radius:38px;padding:5px;gap:3px;background:#07395670}
+.mode{height:46px;border-radius:30px;padding:0 20px;gap:8px;white-space:nowrap;letter-spacing:.06em;font-size:14px;font-weight:500}
+.mode svg{width:20px;height:20px}
+.mode:hover{background:#ffffff1f}
+.mode[aria-pressed=true]{color:#094769;background:var(--paper);box-shadow:0 1px 5px #08355324;font-weight:650}
+#playback{right:var(--edge);gap:12px}
+#playback .round{width:48px;height:48px}
+#playback #rate{width:57px;height:36px;font:600 14px Arial;letter-spacing:.02em;border-radius:22px}
+#route{left:var(--edge);gap:13px;text-shadow:0 1px 6px #07375775;text-align:left}
+#route>span{display:block}
+#route .round{width:46px;height:46px;display:grid;place-items:center}
+#route b{font-size:16px;font-weight:600;letter-spacing:.10em;display:flex;align-items:center;gap:9px}
+#route small{display:flex;font:600 10px Arial,'Microsoft YaHei';letter-spacing:.15em;align-items:center;gap:9px;opacity:.92;margin:0 0 4px 0}
+#route i{width:24px;height:1px;background:#ffffffab}
+#route b svg{height:14px;width:14px}
+#route:hover{background:transparent!important}
+#route:hover .round{background:#ffffff47}
+#note{position:fixed;z-index:3;left:50%;bottom:calc(var(--top) + 84px + env(safe-area-inset-bottom));transform:translate(-50%,10px);opacity:0;padding:10px 20px;border-radius:22px;font-size:13px;line-height:1.6;letter-spacing:.07em;pointer-events:none;transition:.28s;white-space:nowrap;background:#083550a1;backdrop-filter:blur(12px)}
+#note.show{transform:translate(-50%,0px);opacity:1}
+#restore{position:fixed;right:var(--edge);top:var(--top);opacity:0;visibility:hidden}
+.clean #restore{visibility:visible;opacity:0;transition:opacity .32s}
+.clean.awake #restore,.clean #restore:focus{opacity:.9}
+#book{background:#fffdf4;position:fixed;left:var(--edge);bottom:calc(var(--top) + 82px + env(safe-area-inset-bottom));margin:0;max-height:calc(100dvh - 146px);width:min(378px,calc(100vw - 2 * var(--edge)));border:1px solid #fff;color:#17455e;padding:0;border-radius:18px;box-shadow:0 18px 60px #06375b40}
+#book[open]{top:auto;right:auto;animation:rise .34s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(15px)}}
+#book::backdrop{background:#03284226}
+#book header{position:relative;padding:20px 24px 17px;background:#0d5571;color:#fff;display:flex;align-items:center;justify-content:space-between}
+#book h2{margin:0;font:700 19px var(--serif);letter-spacing:.16em}
+#book header span{margin-top:4px;display:block;font:10px Arial;letter-spacing:.18em;color:#bfe8ed}
+#book header button{border-radius:50%;width:32px;height:32px}
+#book nav{display:flex;position:relative;margin:22px 18px 0}
+#book nav:before{position:absolute;top:7px;left:12%;right:12%;content:'';height:1px;background:#9fb6b9}
+.stop{flex:1;position:relative;padding:0;font-size:12px;flex-direction:column;gap:7px;color:#578196}
+.stop i{display:block;width:15px;height:15px;border-radius:50%;border:2px solid #96b6c3;background:#fffdf4}
+.stop[aria-pressed=true] i{border-color:#d15c36;background:#d15c36;box-shadow:inset 0 0 0 2px #fffdf4}
+.stop[aria-pressed=true],.stop:hover{color:#bd4b30;font-weight:600}
+article{margin:22px 24px 0;padding:16px 0 20px;border-top:1px dashed #a9bebf}
+#by{letter-spacing:.12em;font-size:12px;color:#0e6d9a}
+h3{font:700 25px var(--serif);letter-spacing:.12em;margin:5px 0}
+p{font:14px/1.85 'Microsoft YaHei','PingFang SC',sans-serif;letter-spacing:.04em;margin:10px 0 17px;color:#355669}
+.primary{font-size:14px;letter-spacing:.08em;border-radius:10px;background:#0e6980;color:white;width:100%;height:43px;gap:12px}
+.primary:hover{background:#178099}
+.primary svg{width:18px}
+#book{background:#f5fbff;border-color:#c3eaff;color:#103965}
+#book header{background:linear-gradient(115deg,#0a2857,#005891);border-bottom:2px solid #78eee6}
+#book header span{color:#a1f9ff}
+#book nav{margin-top:16px}
+#book .stop[aria-pressed=true],#book .stop:hover{color:#115dc4}
+#book .stop i{background:#f5fbff}
+#book .stop[aria-pressed=true] i{border-color:#1167c7;box-shadow:inset 0 0 0 2px #f5fbff;background:#1167c7}
+#book .pair{display:flex;gap:10px}
+#book .primary{background:#125eae;font-size:13px;gap:7px;white-space:nowrap}
+#book .primary:hover{background:#137ec4}
+#book #inspect{background:#e0eefc;color:#114c8c}
+#book #inspect:hover{background:#c2e5ff}
+#book .family{font-size:13px;line-height:1.6;letter-spacing:.03em;margin:15px 23px 0;color:#34627d}
+#nature{margin:0 15px 13px}
+#nature h4{display:flex;align-items:center;gap:10px;color:#317478;margin:0 9px 5px;font-size:12px;font-weight:500;letter-spacing:.12em}
+#nature h4:after{content:'';flex:1;height:1px;background:#c7e0e2}
+#nature div{display:flex}
+#nature button{flex:1;flex-direction:column;font-size:12px;gap:4px;padding:7px 0;border-radius:10px;color:#13516c;white-space:nowrap}
+#nature button:is(:hover,:focus-visible){background:#d7f3ef}
+#nature button svg{width:25px;height:24px;stroke-width:1.45;color:#07777d}
+#pad{display:none}
+#boot{z-index:8;display:grid;place-content:center;justify-items:center;text-align:center;background:radial-gradient(ellipse at 14% 96%,#20bdc79c,transparent 64%),radial-gradient(ellipse at 102% 8%,#1775aaa1,transparent 58%),linear-gradient(175deg,#092341,#084c6b);transition:opacity .52s;pointer-events:none}
+#boot .titletrack{color:#fff;display:grid;justify-items:center;width:min(310px,75vw)}
+#boot strong{letter-spacing:.26em;text-indent:.26em;font:700 clamp(29px,4.6vh,45px)/1.45 var(--serif)}
+#boot small{font:600 10px/1.8 'Segoe UI',Arial,sans-serif;color:#afe6ed;letter-spacing:.265em;margin-bottom:8px}
+#boot .railart{margin-top:20px;width:88%;display:block;max-height:23vh}
+#boot .tide{position:relative;display:block;width:min(280px,67vw);height:2px;margin:12px 0 21px;overflow:hidden;background:#c3fbff36}
+#boot .tide:before{content:"";display:block;position:absolute;inset:0;background:linear-gradient(90deg,transparent,#aefff0,#fff2b0,transparent);animation:depart 2.2s ease-in-out infinite}
+#boot span{font-size:12px;line-height:1.8;letter-spacing:.16em;padding:0 22px;color:#defcff;max-width:min(440px,100vw)}
+@keyframes depart{0%{transform:translateX(-102%)}100%{transform:translateX(102%)}}
+@media(prefers-reduced-motion:reduce){#boot .tide:before{animation:none}}
+#whiteout{pointer-events:none;background:#fff;opacity:0}
+[hidden]{display:none!important}
+#signature{filter:drop-shadow(0 1px 2.6px #07457f88) drop-shadow(0 1px 10px #0c548664)}
+#veil{background:radial-gradient(ellipse 40% 26% at top left,#083f7b35,transparent),linear-gradient(180deg,rgba(4,50,99,.32),rgba(14,72,124,.06) 17%,transparent 31%,transparent 71%,rgba(3,46,86,.18) 86%,rgba(3,35,64,.5))}
+@media(pointer:coarse),(max-width:600px){
+#pad{position:fixed;bottom:calc(var(--top) + 140px);left:22px;width:96px;height:96px;border-radius:50%;touch-action:none;background:#0d456843;border:1px solid #fffa}
+#pad span{position:absolute;left:30px;top:30px;width:34px;height:34px;border-radius:50%;background:#fff9}
+.roam #pad{display:block}
+}
+@media(max-width:1080px){.mode{padding:0 14px;gap:6px}.mode svg{width:18px}.mode{font-size:13px}#route b{font-size:14px}#route{gap:9px}}
+@media(max-width:900px){.mode{padding:0 13px}#route .round{display:none}.round{width:38px;height:38px}#tools{gap:7px}#signature img{width:43px;height:43px}h1{font-size:24px}#signature small{font-size:7px}#signature{gap:10px}}
+@media(max-width:820px){
+ #playback,#route{height:43px;bottom:calc(var(--top) + 70px + env(safe-area-inset-bottom))}
+ #playback .round,#route .round{width:40px;height:40px;display:grid;place-items:center}
+ #note{bottom:calc(var(--top) + 130px + env(safe-area-inset-bottom));white-space:normal;text-align:center;width:max-content;max-width:89vw}
+ #book{bottom:calc(132px + env(safe-area-inset-bottom));max-height:calc(100dvh - 173px)}
+ #playback{gap:8px}
+}
+@media(max-width:600px){
+ :root{--edge:16px;--top:max(19px,env(safe-area-inset-top))}
+ #signature{gap:8px;top:var(--top)}#signature img{width:35px;height:35px}h1{font-size:19px;letter-spacing:.12em}#signature small{font-size:8px;letter-spacing:.14em;margin-top:4px}
+ #tools{gap:6px}.round{width:35px;height:35px}#tools svg{width:17px;height:17px}
+ #dock{height:55px;width:calc(100vw - 28px);padding:4px}
+ .mode{height:45px;flex:1;font-size:12px;letter-spacing:.02em;padding:0;gap:4px}
+ #playback,#route{bottom:calc(var(--top) + 67px + env(safe-area-inset-bottom))}
+ #route b{font-size:15px}#playback #rate{width:48px;height:33px}
+}
+@media(max-width:430px){#screen{display:none}.mode{flex-direction:column;gap:1px;font-size:11px}}
+@media(max-width:355px){#nature button{font-size:10.5px}#shot{display:none}}
+@media(max-height:530px) and (orientation:landscape){
+ :root{--edge:16px;--top:15px}#dock{height:44px;padding:3px}
+ .mode{padding:0 10px;font-size:12px;gap:4px;height:36px}
+ #route,#playback{bottom:var(--top);height:44px}
+ #route .round{display:none}#route small{font-size:9px}#route b{font-size:12px}
+ #playback .round,#playback #rate,.round{width:35px;height:35px;font-size:12px}
+ #note{bottom:70px}#book{max-height:calc(100dvh - 28px);bottom:14px}
+ #pad{bottom:74px}
+}
+@media(max-height:530px) and (max-width:720px) and (orientation:landscape){
+ #route small{display:none}#route b{font-size:12px;gap:3px}
+ #dock{width:min(55vw,350px);gap:2px}
+ .mode{flex:1;font-size:11px;letter-spacing:0;gap:3px;padding:0}
+ #rate{border-radius:17px}#playback{gap:4px}
+ #tools{gap:6px}#signature{gap:6px}#signature img{width:32px}h1{font-size:18px}
+}
+@media(max-height:530px) and (max-width:555px) and (orientation:landscape){
+ #route,#playback{bottom:64px}#dock{width:calc(100vw - 32px)}
+ #pad{bottom:116px;width:70px;height:70px}#pad span{left:17px;top:17px}
+ #note{bottom:114px}
+}
+
+#dock{gap:1px}
+.mode{padding:0 clamp(11px,1.14vw,20px);font-size:14px}
+#views{position:absolute;top:var(--top);left:50%;transform:translateX(-50%);display:flex;align-items:center;border-radius:28px;font-size:13px;padding:4px;white-space:nowrap}
+#views button{border-radius:22px;min-height:32px;padding:0 14px;letter-spacing:.05em}
+#views button[aria-pressed=true]{background:#fff;color:#093e66;font-weight:600}
+#views span{padding:0 12px;letter-spacing:.07em}
+#views button:hover{background:#fff3}
+#views button[aria-pressed=true]:hover{background:#fff}
+#hud #pins{position:fixed;inset:0;pointer-events:none}
+#pins button{position:absolute;left:0;top:0;transform:translate(-50%,-100%);margin-top:-12px;pointer-events:auto;background:#062e50c4;color:white;box-shadow:0 1px 7px #02234935;letter-spacing:.06em;border-radius:16px;height:27px;padding:0 11px;white-space:nowrap;font-size:12px;border:1px solid #b1e8f985}
+#pins button:hover{background:#fff;color:#00345b}
+#pins button:before{content:'';position:absolute;top:100%;left:50%;height:calc(10px + var(--rise,0px));width:1px;background:#fff}
+#pins button:after{content:'';position:absolute;top:calc(100% + 9px + var(--rise,0px));left:50%;margin-left:-3px;width:6px;height:6px;background:#fff;border-radius:50%;box-shadow:0 0 0 3px #ffffff55}
+@media(max-width:1100px){.mode{font-size:13px;gap:4px;padding:0 10px} #dock{max-width:calc(100vw - 332px)}}
+@media(max-width:1070px){
+ #views{top:calc(var(--top) + 58px);font-size:12px}
+ #views button{padding:0 11px}
+ #dock{max-width:none}
+ .mode{font-size:12px;padding:0 8px}
+}
+@media(min-width:821px) and (max-width:1110px){.mode{flex-direction:column;gap:0;padding:0 11px;font-size:11px}}
+@media(max-width:620px){
+ #dock{width:calc(100vw - 20px);gap:0;padding:4px}
+ .mode{flex:1;font-size:11px;letter-spacing:0;flex-direction:column;gap:2px;padding:0;min-width:0}
+ .mode svg{width:19px;height:19px}
+ #pins button{font-size:10px;padding:0 6px;height:24px}
+ #views{top:calc(var(--top) + 50px)}
+ #views button{min-height:30px;padding:0 10px}
+ #views span{padding:0 7px}
+}
+@media(max-height:530px) and (orientation:landscape){#dock{width:min(56vw,555px)}.mode{flex:1;flex-direction:column;font-size:10px;padding:0;gap:1px}#views{top:calc(var(--top) + 45px);padding:1px}#pins button{font-size:10px;height:21px;padding:0 6px}}
+@media(max-height:530px) and (min-width:1071px) and (orientation:landscape){#views{top:var(--top)}}
+@media(max-height:530px) and (max-width:555px) and (orientation:landscape){#dock{width:calc(100vw - 24px)}}
+@media(min-width:821px) and (max-width:1110px) and (min-height:531px){#dock{max-width:none}.mode{padding:0 9px}.mode svg{height:18px;width:18px}#route b{font-size:14px}#route small{letter-spacing:.06em}}
+@media(max-width:640px) and (min-height:531px){#signature{pointer-events:none}}
+@media(max-width:375px){.mode{font-size:10px}#book p{font-size:13px}}
+#hours{position:absolute;top:calc(var(--top) + 55px);right:var(--edge);width:min(294px,92vw);padding:16px;border-radius:21px;z-index:6;background:#062e50cd;font-size:13px;letter-spacing:.07em}
+.clockline,#cycle,#times{display:flex;justify-content:space-between;align-items:center}
+#clock{font:500 23px 'Segoe UI',sans-serif;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+#cycle i{width:29px;height:17px;background:#ffffff45;border-radius:20px;margin-left:8px;padding:3px}
+#cycle i:after{content:'';display:block;width:11px;height:11px;background:white;border-radius:50%;transition:.2s}
+#cycle[aria-pressed=true] i{background:#4fc7ba}
+#cycle[aria-pressed=true] i:after{transform:translateX(12px)}
+#times{margin:14px 0 12px;gap:3px}
+#times button,#celestial{background:#ffffff14;border-radius:15px;min-height:33px;flex:1}
+#times button[aria-pressed=true],#hours button:not(#cycle):hover{background:#fff;color:#093e66}
+#celestial{width:100%;gap:7px;color:#bff6ff}#celestial svg{width:16px}
+#lock[aria-pressed=true]{background:#fff;color:#093e66}
+#views{max-width:calc(100vw - 24px);overflow:auto;scrollbar-width:none;background:#0539598c}
+#views button{flex-shrink:0}
+@media(max-width:1180px){#views{top:calc(var(--top) + 49px)}}
+@media(pointer:coarse),(max-width:620px){#lock{display:none}}
+@media(max-width:540px){#views button{padding:0 9px;font-size:11px}}
+@media(max-height:420px){#hours{top:calc(var(--top) + 38px);padding:10px}#times{margin:8px 0}}
+/* A collapsible, pocket-size route guide. */
+#guideToggle{position:absolute;top:calc(var(--top) + 3px);left:calc(var(--edge) + 226px);border-radius:23px;padding:0 12px 0 15px;gap:8px;height:39px;font-size:13px;letter-spacing:.06em;background:#06375683}
+#guideToggle svg{width:18px;height:18px}
+#guideToggle kbd,#interact kbd{font:500 11px 'Segoe UI',Arial;border:1px solid #d8fdff8f;border-radius:5px;line-height:17px;min-width:18px;padding:0 3px;color:#e9ffff;text-align:center}
+#guideToggle:hover,#interact:hover{background:#006d91d9}
+#interact{position:absolute;z-index:3;left:50%;bottom:calc(var(--top) + 84px + env(safe-area-inset-bottom));transform:translateX(-50%);border-radius:25px;background:#073b57ce;white-space:nowrap;font-size:14px;gap:11px;padding:12px 17px;letter-spacing:.06em;border:1px solid #baffeeac;box-shadow:0 3px 18px #05294324}
+#interact:active{transform:translateX(-50%) scale(.96)}
+body.prompt #note{display:none}
+#interact svg{width:17px;height:17px;color:#89ffdc}
+#guide{padding:0;border:1px solid #efefff96;background:#f4f9fc;color:#123555;position:fixed;top:var(--top);left:var(--edge);right:auto;bottom:auto;margin:0;border-radius:23px;box-shadow:0 12px 70px #09265351;width:min(414px,calc(100vw - 2 * var(--edge)));max-height:calc(100dvh - 2 * var(--top));overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#a3bcca transparent}
+@keyframes atlas-in{from{opacity:0;transform:scale(.984)}}
+#guide[open]{animation:atlas-in .24s ease-out;transform-origin:top left}
+#guide::backdrop{background:linear-gradient(95deg,#051f3b45,transparent 70%)}
+#guide header{position:relative;overflow:hidden;background:linear-gradient(125deg,#082f53 0%,#0e5679 80%,#117d89);height:121px;color:white;border-bottom:3px solid #72e0cf;padding:24px 24px 18px}
+#guide h2{font:700 24px var(--serif);letter-spacing:.15em;margin:0 0 7px}
+#guide header small{font:600 10px 'Segoe UI',sans-serif;letter-spacing:.24em;color:#8af9eb}
+#guide header p{position:absolute;bottom:13px;left:24px;line-height:1.2;font-size:12px;letter-spacing:.1em;color:#d5f8ff;margin:0}
+#miniAtlas{position:absolute;right:18px;top:-38px;width:185px;height:194px;transform:rotate(-14deg);opacity:.92;pointer-events:none}
+#miniAtlas svg{width:100%;height:100%;stroke-width:1}
+#guideClose{position:absolute;right:11px;top:11px;z-index:1;background:#0b284991;border-radius:18px;width:32px;height:32px}
+#guideClose svg{width:18px;height:18px}
+#districts{display:grid;grid-template-columns:repeat(4,1fr);margin:15px 16px 8px;padding:4px;border-radius:22px;background:#dfebf0}
+#districts button{border-radius:18px;min-height:32px;font-size:13px;letter-spacing:.045em}
+#districts button[aria-pressed=true]{background:white;box-shadow:0 2px 8px #153f6624;color:#0c5684;font-weight:700}
+#destinations{padding:0 16px 4px}
+#destinations button{display:flex;gap:13px;text-align:left;position:relative;justify-content:flex-start;align-items:center;width:100%;padding:11px 9px;border-radius:13px}
+#destinations button+button:after{content:'';position:absolute;top:0;left:64px;right:10px;border-top:1px solid #cadde885}
+#destinations button:hover,#destinations button:focus-visible{background:#dff0f7}
+#destinations button:hover:after,#destinations button:hover+button:after{display:none}
+#destinations b{font-size:15px;letter-spacing:.05em}
+#destinations small{font-size:11.7px;color:#476981;display:block;margin-top:5px;letter-spacing:.02em}
+#destinations i{display:grid;place-items:center;background:#d6eeed;color:#116669;border-radius:50%;width:39px;flex-shrink:0;height:39px}
+#destinations i svg{width:20px;height:20px}
+#destinations button>svg{width:16px;height:16px;margin-left:auto;color:#297891}
+#guide footer{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #c1d6e1;padding:13px 24px;margin-top:5px;background:#eaf3f7;color:#134b71;font-size:12px}
+#guide footer button{display:inline-flex;gap:7px}
+#guide footer svg{width:16px;height:16px}
+#views .live{color:#c6fff5;white-space:nowrap;font-size:12.3px;font-variant-numeric:tabular-nums;min-height:14px}
+#views .live:before{content:'';display:inline-block;vertical-align:middle;width:5px;height:5px;border-radius:50%;margin-right:8px;background:#78fddd;box-shadow:0 0 8px #66e4dd}
+#views button[data-next]{color:#b4fff6}
+#views:not([hidden]){z-index:2}
+body.under #rate{display:none}
+body.under #light{display:none}
+#guideToggle:focus-visible{outline-color:#8ffaf4}
+/* Keep the travel controls between the title/guide (362px) and tools (302px), with 18px margins. */
+@media(min-width:1361px) and (min-height:521px){#views{left:calc(50% + 30px);max-width:calc(100vw - var(--edge) - var(--edge) - 700px)}}
+@media(max-width:1360px){#views{top:calc(var(--top) + 55px);max-width:calc(100vw - 22px)}}
+@media(max-width:960px){#guideToggle{left:calc(var(--edge) + 177px);font-size:12px;gap:7px;top:var(--top);height:37px}}
+@media(max-width:770px){#guideToggle{top:calc(var(--top) + 52px);left:var(--edge);height:34px;font-size:12px;padding:0 12px;gap:5px}#guideToggle kbd,#interact kbd{display:none}#views{top:calc(var(--top) + 96px);overflow-x:auto;scrollbar-width:thin;scrollbar-color:#ffffff66 transparent}#interact{bottom:calc(var(--top) + 130px + env(safe-area-inset-bottom));font-size:13px;padding:10px 15px}#miniAtlas{right:4px;width:149px}}
+@media(max-width:600px){#guideToggle{top:calc(var(--top) + 43px);height:32px}#guideToggle svg{width:16px}#views{top:calc(var(--top) + 84px);padding:3px}#views .live{font-size:11px;letter-spacing:0}#guide header{height:111px}#guide h2{font-size:22px}#miniAtlas{right:5px;width:143px;top:-44px}#guide header p{font-size:11px}#destinations small{font-size:11px}}
+@media(max-width:355px){#miniAtlas{opacity:.38}#guide header{padding-left:17px}#destinations{padding:1px 7px}#districts{margin:12px 9px 5px}#districts button{font-size:12px}}
+@media (max-height:520px) and (orientation:landscape){#views{top:calc(var(--top) + 46px);max-width:calc(100vw - 260px);font-size:11px}#guideToggle{top:calc(var(--top) + 47px);left:var(--edge);height:32px;font-size:12px;padding:0 12px}#guideToggle kbd{display:none}#interact{bottom:74px}#guide{max-height:calc(100dvh - 16px);top:8px}#guide header{height:76px;padding:13px 24px}#guide header p{display:none}}
+@media(max-height:520px) and (max-width:670px) and (orientation:landscape){#views{top:calc(var(--top) + 85px);max-width:calc(100vw - 20px)}}
+/* Preserve clear strips around the atlas, joystick and boarding controls. */
+@media(min-width:1111px) and (max-width:1220px){.mode{padding:0 9px;gap:6px;font-size:13px}#route small{letter-spacing:.08em}}
+@media(min-width:901px) and (max-width:960px) and (min-height:521px){#guideToggle{left:calc(var(--edge) + 224px)}}
+@media(min-width:901px) and (max-height:520px){#guideToggle{top:calc(var(--top) + 4px);left:calc(var(--edge) + 224px)}}
+@media(max-width:447px) and (orientation:portrait){
+ .roam #interact{left:calc(50% + 55px);max-width:calc(100vw - 138px);padding:11px 10px;letter-spacing:.02em;font-size:12px;white-space:normal}
+ .roam #interact svg{flex-shrink:0}
+}
+@media(max-height:343px) and (orientation:landscape){
+ #views{top:calc(var(--top) + 79px);max-width:calc(100vw - 38px)}
+ #views button{min-height:27px}
+ #pad{bottom:99px;width:70px;height:70px;left:16px}#pad span{left:17px;top:17px}
+}
+@media(max-height:343px) and (max-width:555px) and (orientation:landscape){#pad{bottom:113px}}
+@media(max-height:315px) and (max-width:900px) and (orientation:landscape){
+ #guideToggle{top:calc(var(--top) + 42px)}
+ #views{top:calc(var(--top) + 43px);left:auto;right:10px;transform:none;max-width:calc(100vw - 137px)}
+}
+/* Network map and live departure board */
+#openAtlas{font-weight:650;color:#057780}
+#atlas{width:min(1034px,calc(100vw - 44px));max-height:calc(100dvh - 38px);padding:0;border:1px solid #c4e6ed99;background:#0a3957;color:#f0fbff;border-radius:22px;box-shadow:0 22px 93px #02192961;font-size:14px;overscroll-behavior:contain;scrollbar-width:thin}
+#atlas::backdrop{background:#061f3e75;backdrop-filter:blur(4px)}
+#atlas[open]{animation:atlas-in .24s ease-out}
+#atlas header{display:flex;align-items:center;min-height:76px;padding:0 24px;border-bottom:1px solid #98e8f338;gap:16px}
+#atlas h2{font:700 24px var(--serif);margin:0;letter-spacing:.12em;white-space:nowrap}
+#atlasTime{font:600 14px 'Segoe UI',sans-serif;letter-spacing:.03em;color:#adf3e1;font-variant-numeric:tabular-nums}
+#atlasTabs{margin-left:auto;display:flex;align-items:stretch;padding:4px;background:#052842;border-radius:24px;white-space:nowrap}
+#atlasTabs button{border-radius:21px;font-size:13px;height:33px;letter-spacing:.045em;padding:0 clamp(10px,1.18vw,18px)}
+#atlasTabs button:hover{color:#a4fff3}
+#atlasTabs button[aria-pressed=true]{background:#bcffeb;color:#073a4c;font-weight:700}
+#atlasClose{width:35px;height:35px;background:#7ab7d130;border-radius:20px;flex-shrink:0}
+#atlasClose svg{height:17px;width:17px}
+#atlasBody{display:grid;grid-template-columns:minmax(0,1fr) clamp(318px,35vw,360px);height:min(588px,calc(100dvh - 116px));min-height:380px}
+#atlasMap{position:relative;min-height:0;background-image:linear-gradient(90deg,#52caff08 1px,transparent 1px),linear-gradient(#52caff08 1px,transparent 1px);background-size:26px 26px}
+#atlasMap:after{content:'N  ↑';position:absolute;left:6%;top:7%;font:500 14px 'Segoe UI',sans-serif;letter-spacing:.09em;color:#93d9ee}
+#atlasMap:before{content:'AZURE HEART   /   4604';position:absolute;left:5%;bottom:5%;font:600 10px 'Segoe UI',sans-serif;letter-spacing:.14em;color:#81c4dc}
+#atlasMap>svg{width:100%;height:100%;stroke:none;color:#cbfcff;touch-action:pan-y}
+#atlasTree,#atlasMap [data-point]{cursor:pointer}
+#atlasTree:hover{filter:brightness(1.35)}
+#atlasMap [data-point] rect{stroke:var(--accent);stroke-width:1.6;fill:#082f47}
+#atlasMap [data-point] text{font-weight:650;fill:var(--accent)}
+#atlasMap [data-point].over rect{fill:var(--accent);stroke:#fff}
+#atlasMap [data-point].over text{fill:#092d47}
+#atlasPanel{display:flex;min-height:0;flex-direction:column;background:#eff6f7;color:#103b57}
+#atlasTitle{padding:21px 19px 0;font:650 17px var(--serif);letter-spacing:.065em;margin:0}
+#atlasIndex{padding:0 17px 18px;overflow:auto;scrollbar-width:thin;scrollbar-color:#9dcad0 transparent;flex:1}
+#atlasIndex h4{font-size:12px;letter-spacing:.03em;font-weight:500;color:#49718a;display:flex;justify-content:space-between;margin:22px 4px 9px}
+#atlasIndex h4 span{font-size:11px}
+.atlasGroup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.atlasGroup.single{grid-template-columns:1fr}
+.atlasGroup button{justify-content:flex-start;gap:7px;background:#fff;border:1px solid #d4e6e9;min-height:39px;border-radius:9px;font-size:13px;white-space:nowrap;padding:5px 6px;text-align:left}
+.atlasGroup button span{white-space:normal}
+.atlasGroup button i{display:inline-grid;place-items:center;width:27px;min-width:27px;height:24px;border-radius:6px;font:650 12px 'Segoe UI',sans-serif;color:#0b3a4f;background:var(--accent)}
+.atlasGroup button.over{background:#d3f7f0;border-color:#56ada8}
+.atlasGroup time{margin-left:auto;margin-right:6px;color:#166283;font:600 14px 'Segoe UI',sans-serif;font-variant-numeric:tabular-nums}
+#atlasPanel footer{display:flex;align-items:center;justify-content:space-between;padding:13px 20px;font-size:12px;letter-spacing:.03em;border-top:1px solid #d0e3e8;color:#527484}
+#atlasBack{color:#00757c;font-weight:650;min-height:24px}
+@media(max-width:915px){
+ #atlas{width:calc(100vw - 28px)}
+ #atlas header{gap:10px;padding:0 15px;min-height:65px}
+ #atlas h2{font-size:20px}
+ #atlasTabs button{padding:0 9px;font-size:12px}
+ #atlasBody{height:min(508px,calc(100dvh - 107px));grid-template-columns:minmax(0,1fr) 303px}
+ #atlasIndex{padding:0 11px 14px}
+ .atlasGroup button{font-size:12px;gap:6px}
+ #atlasPanel footer{padding:10px 13px}
+ #atlasMap:before{font-size:8px}
+}
+@media(max-width:740px) and (orientation:portrait),(max-width:649px){
+ #atlas{width:calc(100vw - 20px);max-height:calc(100dvh - 24px);border-radius:17px}
+ #atlas header{position:sticky;top:0;z-index:2;flex-wrap:wrap;gap:9px 10px;background:#0a3957;padding:11px 11px 10px}
+ #atlas h2{font-size:19px;margin-left:5px}
+ #atlasTime{font-size:12px}
+ #atlasTabs{order:4;width:100%;padding:3px}
+ #atlasTabs button{flex:1;padding:0;font-size:12px;height:31px}
+ #atlasClose{width:31px;height:31px;margin-left:auto}
+ #atlasBody{display:block;height:auto}
+ #atlasMap{height:clamp(240px,85vw,430px)}
+ #atlasMap:before{display:none}
+ #atlasMap:after{font-size:10px;top:5%}
+ #atlasTitle{padding:13px 15px 0;font-size:16px}
+ #atlasIndex{overflow:visible}
+ #atlasIndex h4{margin-top:14px}
+ .atlasGroup button{min-height:38px}
+}
+@media(min-width:650px) and (max-height:485px) and (orientation:landscape){
+ #atlas{width:calc(100vw - 16px);max-height:calc(100dvh - 12px);border-radius:14px}
+ #atlas header{min-height:52px}
+ #atlasBody{height:calc(100dvh - 68px);min-height:220px;grid-template-columns:minmax(0,1fr) 292px}
+ #atlasTitle{padding-top:12px;font-size:14px}
+ #atlasIndex h4{margin-top:12px}
+ #atlasPanel footer{padding:6px 14px}
+ #atlasTabs button{height:29px}
+ #atlasMap:before{display:none}
+}
+/*CHAIRS*/
+/*NEON*/
+</style>
+</head>
+<body>
+<canvas id="view" aria-label="蔚蓝之心 4604 次海上环线的实时三维风景" tabindex="0"></canvas>
+<div id="veil"></div>
+<div id="hud">
+ <div id="signature">
+  <img id="azureHeart" src="data:image/png;base64,__BADGE__" alt="蔚蓝之心车徽" draggable="false">
+  <div><h1>海上都市</h1><small>4604　海湾纪行</small></div>
+ </div>
+ <button id="guideToggle" aria-label="城市导览 · G" class="glass" aria-haspopup="dialog">城市导览<kbd>G</kbd></button>
+<button id="natureToggle" class="glass" aria-pressed="false" title="海洋观察 · N"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 13C3 12.4 1 9.1 1.5 5.8c2.3.8 3.6.7 5.4 2.6C6.9 5.5 8 4.5 10.5 3c1.3 3 .8 5.5-.6 7.6 5.3 2.2 7.7-1 10-.1 3.4 1.4 3.2 6.9-1.7 8.4C11.3 21 6.8 17.1 7 13Z"/><path d="M19.2 13.8h-.2M14.5 16q-1.6 3-4.3 3.2"/><path d="M17 7q-.5-3-2.2-3m3.6 2q1-2 2.4-1.1"/></svg><span>海洋观察</span><kbd>N</kbd></button>
+ <button id="interact" class="glass" hidden></button>
+<div id="tools" aria-label="场景工具">
+  <button class="round" id="lock" data-tip="锁定鼠标 · L" aria-pressed="false"></button>
+  <button class="round" id="light" aria-controls="hours" aria-expanded="false" data-tip="天象与画质 · T"></button>
+  <button class="round" id="sound" data-tip="开启声音 · M"></button>
+  <button class="round" id="shot" data-tip="保存 K　对焦 Shift + K　超清 Alt + K"></button>
+  <button class="round" id="screen" data-tip="全屏 · F"></button>
+  <button class="round" id="hide" data-tip="隐藏界面 · H"></button>
+ </div>
+ <button id="route" aria-label="打开旅行手札，选择沿途景点">
+  <span class="round" id="map"></span>
+  <span><small id="nowLine"><span>NO. 4604</span><i></i><span>海上环线</span></small><b><span id="place">源之大树</span><svg viewBox="0 0 24 24"><path d="m8 5 7 7-7 7"/></svg></b></span>
+ </button>
+ <div id="views" class="glass" hidden></div>
+ <div id="hours" class="glass" hidden>
+   <div class="clockline"><time id="clock">12:00</time><button id="cycle" aria-pressed="true">自动昼夜<i></i></button></div>
+   <div id="times"><button>早晨</button><button>中午</button><button>黄昏</button><button>夜晚</button></div>
+   <div id="weather" role="group" aria-label="海面与天气"><button>晴空</button><button aria-pressed="true">海风</button><button>阵雨</button></div>
+   <div id="qualityMenu" role="group" aria-label="实时画质">
+    <span>画质</span>
+    <button aria-pressed="true" title="按实时帧率调整清晰度">自动</button><button aria-pressed="false" title="优先保证镜头移动时的流畅度">流畅</button><button aria-pressed="false" title="优先保留材质细节和抗锯齿">精细</button>
+   </div>
+   <button id="celestial">望向日月</button>
+ </div>
+ <div id="pins" hidden></div>
+ <div id="dock" class="glass" role="group" aria-label="镜头">
+  <button class="mode" aria-pressed="true" data-tip="跟随列车 · 1">跟随列车</button>
+  <button class="mode" aria-pressed="false" data-tip="车厢视角 · 2">车厢视角</button>
+  <button class="mode" aria-pressed="false" data-tip="自动运镜 · 3">电影模式</button>
+  <button class="mode" aria-pressed="false" data-tip="自由探索 · 4">自由探索</button>
+  <button class="mode" aria-pressed="false" data-tip="全城鸟瞰 · 5">全城鸟瞰</button>
+  <button class="mode" aria-pressed="false" data-tip="飞船跟拍 · 6">飞船跟拍</button>
+ </div>
+ <div id="playback">
+  <button id="rate" class="round" data-tip="行驶速度">1.0×</button>
+  <button id="play" class="round" data-tip="暂停 · P"></button>
+ </div>
+ <div id="pad"><span></span></div>
+</div>
+<button id="restore" class="round" aria-label="显示界面"></button>
+<div id="note" role="status"></div>
+<!--CHAIRS-->
+<dialog id="guide" aria-labelledby="guideHeading">
+<header><div id="miniAtlas" aria-hidden="true"></div><button id="guideClose" aria-label="关闭城市导览"></button>
+<h2 id="guideHeading">城市导览</h2><small>AZURE HEART　/　4604</small><p id="tripStatus">下一站　青叶站</p><button id="toFolio" type="button" title="海湾取景簿 · Shift + G" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><circle cx="12" cy="12.5" r="4"/><path d="M8 6l1.5-2h5L16 6m1.9 3h.1"/></svg>取景簿</button></header>
+<nav id="districts" aria-label="选择区域"></nav>
+<div id="destinations"></div>
+<footer><button id="seeCity">全城鸟瞰</button><button id="openAtlas" title="城市线路图 · J">线路图</button><button id="storyLink">旅行手札</button><button id="controlsLink" title="操作指南 · ?" aria-pressed="false">操作</button></footer>
+</dialog>
+<dialog id="folio" aria-labelledby="folioName" aria-describedby="folioHint">
+ <header>
+   <div><h2 id="folioName">海湾取景簿</h2><small id="folioCount"></small></div>
+   <p id="folioHint">点一张照片，回到拍摄的那一刻。</p>
+   <button type="button" aria-label="关闭取景簿" id="foldFolio" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+ </header>
+ <nav aria-label="按地点和主题选景" id="folioTopics"></nav>
+ <div id="folioStrip" aria-label="拍摄地点" role="group"></div>
+</dialog>
+<dialog id="atlas" aria-labelledby="atlasHeading">
+ <header>
+  <h2 id="atlasHeading">城市线路图</h2><time id="atlasTime"></time>
+  <nav id="atlasTabs" aria-label="选择线路图"></nav><button id="atlasClose" aria-label="关闭线路图"></button>
+ </header>
+ <div id="atlasBody">
+  <div id="atlasMap" aria-hidden="true"></div>
+  <div id="atlasPanel"><h3 id="atlasTitle"></h3><div id="atlasIndex"></div>
+   <footer><span>点选地图或地名前往</span><button id="atlasBack">返回导览</button></footer>
+  </div>
+ </div>
+</dialog>
+<dialog id="book" aria-label="旅行手札">
+ <header><div><h2>旅行手札</h2><span>蔚蓝之心 &nbsp; / &nbsp; 4604</span></div><button id="close" aria-label="关闭手札"></button></header>
+ <div class="family">莫缇和她亲手制造的三个机器人女儿，共同守护着这座海上都市。</div>
+ <nav aria-label="沿线风景"></nav>
+ <article><div id="by"></div><h3></h3><p></p><div class="pair"><button class="primary" id="inspect">近看地标</button><button class="primary" id="jump">乘车前往</button></div></article>
+ <section id="nature" aria-label="自然观察">
+  <h4>自然观察</h4>
+  <div>
+   <button id="gull"><svg viewBox="0 0 24 24"><path d="M1 6q7-.5 11 6 4-6 11-6-7 3-9 9l2 3-4-1-4 1 2-3Q8 9 1 6z"/></svg>海鸥展翅</button>
+   <button id="pod"><svg viewBox="0 0 24 24"><path d="M2 13q2-4 5-5l1-3 3 2q8 0 10 9l-3-2q-2 1-2 3l-1-4-3-1-3 2 1-3q-3-1-8 2zM2 20q2-2 5 0t5 0q2-2 5 0t5 0"/></svg>海豚跃浪</button>
+   <button id="fluke"><svg viewBox="0 0 24 24"><path d="M10 18C10 10 3 14 2 5c3 1 8-1 10 4 2-5 7-3 10-4-1 9-8 5-8 13M2 19q2-2 5 0t5 0q2-2 5 0t5 0"/></svg>鲸的呼吸</button>
+   <button id="reef"><svg viewBox="0 0 24 24"><path d="M12 12C4-1-2 7 6 13c-6 6 2 10 6 1 4 9 12 5 6-1 8-6 2-14-6-1Zm0 4V9m0 0Q12 6 9 4m3 5q0-3 3-5"/></svg>花礁蝶群</button>
+   <button id="peak"><svg viewBox="0 0 24 24"><path d="M4 15c0-9 10-7 16-12 0 12-2 18-13 16M3 22 15 10M9 16h5"/></svg>树冠光脉</button>
+  </div>
+ </section>
+ <div class="pair" style="margin:0 21px 18px"><button class="primary" id="platform">海上月台</button><button class="primary" id="ferry">跟拍渡船</button></div>
+</dialog>
+<div id="whiteout"></div>
+<div id="boot" role="status" aria-live="polite">
+ <div class="titletrack"><small>AZURE HEART　/　4604</small><strong>海湾纪行</strong>
+
+ </div>
+ <i class="tide" role="progressbar" aria-label="准备进度" aria-valuemin="0" aria-valuenow="0"></i><span>蔚蓝之心　·　正在装载海上都市</span></div>
+<!--
+Three.js r160, MIT License
+Copyright 2010-2023 Three.js Authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+-->
+<script>
+/*!
+ * Three.js — MIT License
+ * Copyright 2010-2023 Three.js Authors
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+ * THE SOFTWARE.
+ */
+/*LIB*/</script>
+<script>
+'use strict';
+/*BODY*/
+</script>
+<script>
+// Local, ordered classic scripts let the first photograph paint and decoded
+// images reach the driver between districts. Only code fragments from this
+// document participate, and none outlive their own load event.
+;(()=>{
+ const panes=Array.from(document.querySelectorAll('script[data-boarding]'))
+ const copy=document.querySelector('#boot span')
+ // Count the embedded library, each district, the first lighting pass and
+ // the first animated view. The indicator is driven by completed work only.
+ const bar=document.querySelector('#boot .tide'),total=panes.length+3
+ let finished=0
+ if(bar){
+   bar.setAttribute('aria-valuemax',total)
+   bar.advance=()=>{
+     finished=Math.min(finished+1,total)
+     bar.style.setProperty('--boarding',String(finished/total))
+     bar.setAttribute('aria-valuenow',finished)
+   }
+ }
+ let broken=false
+ const stop=e=>{
+   if(e.target!==window||broken)return
+   broken=true
+   if(copy&&!copy.textContent.includes('WebGL'))copy.textContent='未能装载场景，请在浏览器中重新打开本文件。'
+ }
+ window.addEventListener('error',stop)
+ function step(){
+   if(!broken)bar?.advance?.()
+   const block=panes.shift()
+   if(!block||broken){window.removeEventListener('error',stop);return}
+   if(copy)copy.textContent='蔚蓝之心　·　'+block.dataset.boarding
+   const code="'use strict';\n"+block.textContent,script=document.createElement('script')
+   const url=URL.createObjectURL(new Blob([code],{type:'text/javascript;charset=utf-8'}))
+   block.remove()
+   script.async=false
+   script.onload=()=>{URL.revokeObjectURL(url);script.remove();step()}
+   script.onerror=()=>{
+     URL.revokeObjectURL(url);script.remove()
+     const embedded=document.createElement('script')
+     embedded.textContent=code;document.body.append(embedded);embedded.remove();step()
+   }
+   script.src=url
+   document.body.append(script)
+ }
+ step()
+})()
+</script>
+</body>
+</html>

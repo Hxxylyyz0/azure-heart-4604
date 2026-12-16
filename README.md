@@ -6,6 +6,38 @@
 
 《海湾纪行》是一座可以自由探索的海上都市。用 Three.js 和 WebGL 绘制列车与街道，让天气、潮水、航班和动物各自随时间变化。你可以在海上环线选座，换乘树下的高铁，或潜到浅湾看水母和海龟。
 
+## 从这里出发
+
+[下载完整开发者 ZIP](https://github.com/Hxxylyyz0/azure-heart-4604/archive/refs/heads/main.zip)　·　[开发指南](DEVELOPMENT.md)　·　[场景源码](studio/)　·　[素材来源](CREDITS.md)
+
+下载后先解压。只想坐车，双击 `index.html` 就能出发。想看看自己的列车驶进海湾，可以先试一次清晨发车。
+
+| 想做什么 | 从哪里开始 |
+| --- | --- |
+| 游览原版 | 桌面版 Edge 或 Chrome 打开 [index.html](index.html)，无需安装依赖 |
+| 调色、选天气、换开场镜头 | 打开 [workshop.html](workshop.html)，在「选择 index.html」中选取同目录的原版，点「珊瑚晨光」和「预览 3D」 |
+| 保存设置和作品 | 在创作台分别点「导出设置 JSON」和「下载独立网页」。下次导入 JSON 就能接着改 |
+| 修改模型、海水、镜头或交互 | 进入 [studio](studio/) 修改源码。在仓库根目录运行下方命令，打开新生成的 `海上都市.html` |
+
+```sh
+node studio/build.cjs
+```
+
+打包只需 Node.js，无需安装 npm 包。61 个场景模块、47 张运行时图片、界面模板、着色器与 Three.js 都在仓库内。[开发指南](DEVELOPMENT.md) 介绍了出发设置、源码结构、测试和摄影工具。
+
+**试着给世界加一个物体。** [热气球示例](studio/addons/balloon.js) 演示了如何绘制曲面、让模型随风飘动、在夜里亮灯。执行下面的命令，再打开 `dist/flight.html` 看看海湾上空。
+
+```sh
+node studio/build.cjs --preset examples/sunrise.json --addon balloon --out dist/flight.html
+```
+
+<details>
+<summary>看看「珊瑚晨光」的实际预览</summary>
+
+![创作台实机截图，清晨六点三十五分，朱红列车正经过源之大树前的海湾](docs/workshop.jpg)
+
+</details>
+
 ## 下载后游览
 
 1. 打开 [index.html](index.html)，点 **Download raw file** 下载。也可以选择 **Code → Download ZIP**，解压后打开 `index.html`。
@@ -33,4 +65,14 @@
 | P / K / M | 暂停或继续、留影、声音开关 |
 | ? | 完整操作说明 |
 
+## 作品与许可
+
+欢迎阅读源码、交流创作思路。仓库暂未为原创代码或作品新增许可，公开源码本身不代表已经授权再发布或商用。车徽、角色设定和第三方素材的权利各自独立。Three.js 的 MIT 许可仅适用于该库。
+
 [素材来源与署名](CREDITS.md) · [Three.js 许可](THREE-LICENSE.txt)
+
+## English quick start
+
+Download the ZIP and extract it. Open `index.html` in a desktop browser with WebGL 2. For a local visual editor, open `workshop.html` and select the original `index.html` from the same folder. Save both your JSON settings and your standalone page.
+
+To edit the source, change [voyage.json](voyage.json) or a [scene module](studio/manifest.json), then run `node studio/build.cjs --out dist/bay.html`. The build works offline with Node.js alone. The project's original content has no new license grant. See [credits](CREDITS.md) for third-party materials.

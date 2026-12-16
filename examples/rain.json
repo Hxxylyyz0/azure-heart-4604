@@ -1,0 +1,15 @@
+{
+  "time": "21:20",
+  "weather": "rain",
+  "view": "street",
+  "cycle": false,
+  "speed": 0.5,
+  "paint": {
+    "body": "#442167",
+    "wave": "#9f4ac0",
+    "skirt": "#16112d",
+    "cream": "#d5d4ff",
+    "brass": "#ed905e",
+    "stripe": "#fe8ae0"
+  }
+}

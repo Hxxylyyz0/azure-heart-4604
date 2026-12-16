@@ -1,0 +1,25 @@
+{
+  "name": "azure-heart-4604",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An offline WebGL voyage with a modular Three.js scene and an editable departure preset.",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "build": "node studio/build.cjs",
+    "watch": "node studio/build.cjs --watch",
+    "test": "node studio/selftest.cjs",
+    "verify": "node studio/selftest.cjs --original",
+    "test:geometry": "node studio/verify.cjs geometry",
+    "test:marine": "node studio/verify.cjs marine",
+    "test:workshop": "node studio/workshop-test.cjs",
+    "test:browser": "node studio/build.cjs && node studio/verify.cjs browser",
+    "test:addon": "node studio/addon-test.cjs",
+    "build:flight": "node studio/build.cjs --preset examples/sunrise.json --addon balloon --out dist/flight.html"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1",
+    "sharp": "0.35.6"
+  }
+}

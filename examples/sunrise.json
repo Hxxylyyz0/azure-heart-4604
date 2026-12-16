@@ -1,0 +1,15 @@
+{
+  "time": "06:35",
+  "weather": "clear",
+  "view": "train",
+  "cycle": false,
+  "speed": 1,
+  "paint": {
+    "body": "#b73927",
+    "wave": "#df6939",
+    "skirt": "#581d28",
+    "cream": "#fff3dd",
+    "brass": "#ffc454",
+    "stripe": "#ffe58e"
+  }
+}

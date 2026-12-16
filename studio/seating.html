@@ -1,0 +1,58 @@
+<dialog id="berth" aria-labelledby="ticketTitle" aria-describedby="seatTip">
+  <div class="ticket-grid">
+    <div class="ticket-stub">
+      <div class="ticket-line" id="seatLine"></div>
+      <h2 id="ticketTitle"></h2>
+      <p id="seatJourney"></p>
+      <svg class="ticket-train" viewBox="0 0 260 138" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
+        <g class="ticket-azure" fill="none" stroke="#a5e9f9" stroke-width="1.2">
+          <circle cx="68" cy="72" r="46" stroke-width=".7" opacity=".65"/>
+          <path d="M11 62H77m16 0h52M0 71h89m24 0h123M7 54H37m47 0h67M38 45h20m6-8h35" opacity=".56"/>
+          <circle cx="73" cy="46" r="13" fill="#ffdf9a" stroke="none"/>
+          <path d="M110 36q5-3 9 1q1-7 8-8m7 13q6-3 10 2q1-5 8-6M36 28q3-2 6 1q1-5 6-6" stroke="#fffdeb" stroke-width="1.7"/>
+          <path d="M0 88L260 10M0 98L260 20m-57-17v67M15 50v56M10 60H0m190-54h22v14h-22z" opacity=".44"/>
+          <path d="M0 121L260 96m-260 31 260-26M30 123l-3 19m140-32 5 26m47-31 3 21"/>
+          <path d="M15 115V90q0-14 11-15l41-7 193-39v63l-194 23-45 3q-6 0-6-3z" fill="#0d5272" stroke-width="1.8"/>
+          <path d="M68 114V82q0-12-8-12M17 92l49-6m-47 20 47-5 195-27M16 110l50-5 194-26M16 113l49-5 195-26"/>
+          <g fill="#9eefeb" opacity=".9">
+            <path d="M23 95l15-2v9l-15 1zm22-3 15-2v8l-15 2zm32-7 12-2v12l-12 2zm19-3 13-2v12l-13 2zm21-4 15-3v14l-15 2zm22-4 16-3v14l-16 2zM184 66l19-4v16l-19 3zm26-5 18-4v17l-18 3zm25-5 21-4v18l-21 3z"/>
+          </g>
+          <path d="M76 79L259 43M164 101V66l13-2v35m-95-34 12-15 14 9-9 2m-9-12 9-2"/>
+          <path d="M30 85l20-3m-27 30h3m30-4h4" stroke-width="3" stroke="#ffe4a8"/>
+          <path d="M2 136l133-13m-37 9 89-8" opacity=".47"/>
+        </g>
+        <g class="ticket-sky" fill="none" stroke="#b2f7ed" stroke-width="1.22">
+          <circle cx="76" cy="63" r="50" stroke-width=".85" opacity=".58"/>
+          <circle cx="120" cy="42" r="11" fill="#ffe6a5" stroke="none"/>
+          <path d="M11 53h32m70-3h64M3 67h65m8 0h106M114 59h27m-123-18h22" opacity=".58"/>
+          <path d="M0 92V75h12V59h5v15h7V51l6-9 5 9v24h5V63h5v20m37-5h15V57h6v9h5V54h9v20h6V56h7v-9h9v23h7V44l5-8 5 8v19h8V40h5v-7h6v27m5-5V34l4-4 3 4v23" opacity=".61"/>
+          <path d="M57 95c9-12 13-26 11-35l-18-14 8 3 13 7 2-16 4 13 13-12-10 15 20-11-19 15c-5 9-1 18 13 28L81 98Z" fill="#0a606a"/>
+          <path d="M45 51q-15-4-6-14-2-8 8-10 0-11 12-9Q66 2 79 13q13-9 17 3 15-1 13 12 11 6 1 13-1 9-15 7-5 8-17 3-9 8-18 1-10 5-15-1Z" fill="#0c706e" stroke-width="1.61"/>
+          <path d="M72 75q6-21-12-33l-10-2m18 7-3-17-8-3m15 23 1-15 12-11 5 1m-12 21 10-10 12-1m-10 9 11-2m-26 9 6-9m-4 12-1-10" stroke="#8af5e2"/>
+          <path d="M57 26h.2M49 40h.2M89 25h.2M100 35h.2M100 42h.2M75 18h.2M63 45h.2M47 33h.2" stroke-width="3.4" stroke="#ffe098"/>
+          <path d="M0 115q55 13 261-24M0 119q74 11 261-23M23 121v15m8-15v14m85-18 4 16m10-18 4 16m76-28 6 16m8-19 6 16"/>
+          <path d="M13 107C21 92 44 75 60 72L260 28v58L96 109q-29 4-74 3-13-1-9-5Z" stroke-width="2.2" fill="#c0faec"/>
+          <path d="M17 103q22-26 43-28 18-1 8 15l-14 13Z" fill="#0a3450"/>
+          <path d="m72 77 188-40v34L69 96q11-15 3-19Z" fill="#0a5a68"/>
+          <path d="M75 78l6 6m10-6 1 10m22-18v15m25-21v17m39-27v21m25-25v23m26-29v25M172 54l-1 43" opacity=".82"/>
+          <path d="M52 105Q75 103 260 76" stroke="#0a756e" stroke-width="5"/>
+          <path d="m71 106 189-25" stroke="#fdc763" stroke-width="2.6"/>
+          <path d="M18 106h7m26-1h8" stroke-width="3.8" stroke="#fff0b0"/>
+          <path d="M0 131q84 10 260-20M42 136q88-1 208-15" opacity=".5"/>
+        </g>
+      </svg>
+      <div class="ticket-bottom"><span>当前座位</span><strong id="seatCurrent"></strong></div>
+    </div>
+    <div class="ticket-body">
+      <header><h3>选个座位</h3><button type="button" id="seatClose" aria-label="关闭选座"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></header>
+      <nav id="seatCars" aria-label="选择车厢"></nav>
+      <div class="ticket-map">
+        <div id="seatToA"></div>
+        <div id="seatLayout" role="group" aria-label="座位分布"></div>
+        <div id="seatToB"></div>
+      </div>
+      <footer><div id="seatTip"></div><button type="button" id="seatStand">起身</button></footer>
+    </div>
+  </div>
+</dialog>
+<div id="seatMark" aria-hidden="true" hidden></div>

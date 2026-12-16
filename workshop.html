@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>海湾创作台 · 蔚蓝之心 4604</title>
+  <link rel="icon" href="studio/azure-heart.png">
+  <link rel="stylesheet" href="remix/workshop.css">
+  <script defer src="remix/core.js"></script>
+  <script defer src="remix/workshop.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg"><defs>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 15v5h16v-5"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+  <symbol id="wind" viewBox="0 0 24 24"><path d="M3 8h10a3 3 0 1 0-3-3M1 12h18a3 3 0 1 0-3-3M5 16h9a3 3 0 1 1-3 3"/></symbol>
+  <symbol id="rain" viewBox="0 0 24 24"><path d="M5 14a4 4 0 0 1 0-8 6 6 0 0 1 11.5 1A3.6 3.6 0 1 1 19 14zM7 17l-1 3m6-3-1 4m6-4-1 3"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></symbol>
+  <symbol id="playicon" viewBox="0 0 24 24"><path d="M6 4v16l13-8z"/></symbol>
+  <symbol id="badge" viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="#104a58"/><g fill="none" stroke="#f8f3df" stroke-width="2.2" stroke-linecap="round"><path d="M12 27V16q0-5 5-5h14q5 0 5 5v11M17 18h14M9 31q4-3 8 0t8 0 8 0 7 0M13 37q4-3 8 0t8 0 6 0"/><path stroke="#95e8d4" d="M17 24h2m10 0h2"/></g></symbol>
+</defs></svg>
+<header><div class="wrap bar">
+  <div class="wordmark"><svg aria-hidden="true"><use href="#badge"/></svg><div><b>蔚蓝之心</b><small>AZURE HEART &nbsp; / &nbsp; 4604</small></div></div>
+  <nav><a href="index.html" target="_blank" rel="noopener">打开原版 <svg><use href="#external"/></svg></a><button class="outline" id="help">使用说明</button></nav>
+</div></header>
+
+<main class="wrap">
+  <div class="intro">
+    <div><h1>海湾创作台</h1><p>为第一班列车选一身颜色，决定它在几点驶入海湾。</p></div>
+    <button id="read" class="outline"><svg><use href="#up"/></svg>导入设置</button>
+    <input hidden type="file" id="source" accept=".html,text/html">
+    <input hidden type="file" id="config" accept=".json,application/json">
+  </div>
+  <noscript>本地创作台需要启用 JavaScript。也可以修改 voyage.json 后执行 node studio/build.cjs。</noscript>
+  <div class="grid">
+    <div class="visual">
+      <section class="preview" aria-label="画面预览">
+        <div class="frame" id="stage">
+          <img src="bay.webp" alt="原版暮色海湾。蓝白列车经过海湾，鲸鱼跃出水面。">
+          <div id="shade"><span class="still">原版剧照</span>
+            <div class="prompt">
+              <h2 id="promptTitle">载入海湾</h2>
+              <p id="promptText">选择同一目录的 index.html，即可预览并下载改编版。文件只在本机读取。</p>
+              <button class="bright" id="choose"><svg><use href="#up"/></svg>选择 index.html</button>
+            </div>
+          </div>
+        </div>
+        <div class="controls">
+          <span class="status" id="status" role="status">未载入原版</span>
+          <div class="stageButtons">
+            <button class="textbtn" id="stop" hidden>停止</button>
+            <button class="iconBtn" id="expandBtn" hidden aria-label="全屏预览" title="全屏预览"><svg><use href="#expand"/></svg></button>
+            <button id="preview" disabled class="primary"><svg><use href="#playicon"/></svg><span>预览 3D</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="coach panel" aria-labelledby="paintHeader">
+        <div class="row"><h2 id="paintHeader">车身涂装</h2><button id="repaint" class="textbtn">恢复原色</button></div>
+        <div class="diagram">
+          <svg viewBox="0 0 800 154" role="img" aria-label="列车侧面配色示意图">
+            <defs>
+              <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#294458"/><stop offset="1" stop-color="#74939b"/></linearGradient>
+              <linearGradient id="roof" x2="0" y2="1"><stop stop-color="#b8cdcc"/><stop offset=".5" stop-color="#8ba8ae"/><stop offset="1" stop-color="#577887"/></linearGradient>
+              <g id="wheel"><circle r="13" fill="#253c4c"/><circle r="8" fill="#51626c"/><circle r="3.4" fill="#d3dad6"/></g>
+              <g id="bogie"><use href="#wheel"/><use href="#wheel" x="69"/><rect x="-5" y="-5" width="79" height="7" rx="2" fill="#374c57"/><path d="M16-5h37" stroke="#748995" stroke-width="3"/></g>
+              <g id="bay">
+                <rect width="48" height="35" rx="4" fill="#1c344b"/>
+                <rect x="2" y="2" width="44" height="30" rx="2" fill="url(#glass)"/>
+                <path d="M8 30 23 3h11L19 30" fill="#bdd6d9" opacity=".35"/>
+                <path d="M1 12H47" stroke="#bbcfcd" stroke-width="1.5"/>
+              </g>
+              <g id="door">
+                <rect x="-2" y="-2" width="63" height="70" rx="2" fill="var(--body)" stroke="var(--skirt)" stroke-width="2"/>
+                <rect width="59" height="39" fill="var(--cream)"/>
+                <rect x="4" y="4" width="21" height="29" rx="3" fill="url(#glass)"/>
+                <rect x="34" y="4" width="21" height="29" rx="3" fill="url(#glass)"/>
+                <path d="M0 43h59M0 62h59" stroke="var(--stripe)" stroke-width="2"/>
+                <path d="M29.5 0V66" stroke="var(--skirt)" stroke-width="2"/>
+              </g>
+            </defs>
+            <path d="M16 139h768" stroke="#b9cbc7" stroke-width="3"/>
+            <path d="M43 134h712" stroke="#334c55" stroke-width="3"/>
+            <g fill="#78949d"><rect x="172" y="13" width="110" height="11" rx="4"/><rect x="501" y="13" width="110" height="11" rx="4"/></g>
+            <path d="m327 21 54-11-55-7h42" stroke="#54727b" stroke-width="3.4" fill="none"/>
+            <rect x="60" y="94" width="674" height="23" rx="4" fill="#304654"/>
+            <use href="#bogie" x="113" y="120"/><use href="#bogie" x="605" y="120"/>
+            <path d="M44 107h702V41q-1-17-22-17H69Q43 24 43 46Z" fill="var(--skirt)"/>
+            <path d="M43 32q0-12 21-12h656q19 0 25 12Z" fill="url(#roof)"/>
+            <rect x="43" y="32" width="702" height="66" rx="3" fill="var(--body)"/>
+            <rect x="43" y="39" width="702" height="44" fill="var(--cream)"/>
+            <path d="M44 89H744" stroke="var(--wave)" stroke-width="7"/>
+            <path d="M44 85h700M44 35h700" stroke="var(--stripe)" stroke-width="2"/>
+            <path d="M45 96q340 22 700 0v7H45" fill="var(--skirt)"/>
+            <path d="M44 95q341 17 700 0" stroke="var(--stripe)" stroke-width="2" fill="none"/>
+            <use href="#bay" x="49" y="43"/>
+            <use href="#door" x="107" y="40"/><use href="#door" x="612" y="40"/>
+            <g transform="translate(177 43)"><use href="#bay"/><use href="#bay" x="54"/><use href="#bay" x="108"/><use href="#bay" x="162"/><use href="#bay" x="216"/><use href="#bay" x="270"/><use href="#bay" x="324"/><use href="#bay" x="378"/></g>
+            <rect x="683" y="43" width="55" height="35" rx="4" fill="url(#glass)"/>
+            <path d="M705 43v35" stroke="#1c344b" stroke-width="3"/>
+            <rect x="693" y="81" width="35" height="15" rx="1" fill="var(--skirt)" stroke="var(--brass)" stroke-width="1.5"/>
+            <text x="710.5" y="92" font-size="11" fill="var(--brass)" font-family="monospace" font-weight="bold" text-anchor="middle">4604</text>
+            <rect x="742" y="81" width="6" height="11" rx="2" fill="var(--brass)"/>
+            <rect x="212" y="112" width="104" height="15" rx="2" fill="#536976"/>
+            <rect x="368" y="112" width="121" height="12" rx="3" fill="#496170"/>
+          </svg>
+        </div>
+        <div id="chips"></div>
+        <p class="hint">点色块调色，也可以输入六位色值。侧视图实时更新，车漆反光以 3D 预览为准。</p>
+      </section>
+    </div>
+
+    <section class="panel options" aria-label="出发设定">
+      <div class="row"><h2>出发设定</h2><span class="variant" id="variant"></span></div>
+      <div id="sets"></div>
+      <div class="line"></div>
+      <div class="row"><label for="time">发车时刻</label><input type="time" id="time" aria-label="发车时刻" required></div>
+      <input type="range" id="sunDial" aria-label="调整发车时刻" min="0" max="1439" step="1">
+      <div class="row clockHints"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+      <label class="row switch">自动昼夜<input id="cycle" type="checkbox"><span aria-hidden="true"></span></label>
+      <h3 id="airTitle">海面天气</h3>
+      <div class="segment" id="air" role="group" aria-labelledby="airTitle"></div>
+      <div class="row"><label for="lens">开场镜头</label><select id="lens"></select></div>
+      <div class="row"><label for="speed">世界速度</label><select id="speed"></select></div>
+      <div class="line"></div>
+      <div id="message" role="alert" hidden></div>
+      <button id="download" disabled class="primary"><svg><use href="#down"/></svg>下载独立网页</button>
+      <button id="export" class="outline"><svg><use href="#down"/></svg>导出设置 JSON</button>
+      <p class="hint" id="note">无需载入网页也可以导出设置。在源码目录用这份 JSON 构建同样的作品。</p>
+    </section>
+  </div>
+  <footer><span>4604 &nbsp; / &nbsp; 海湾纪行</span><span>本地编辑 · 仅在下载时保存</span></footer>
+</main>
+<dialog id="directions" aria-labelledby="instructions">
+  <h2 id="instructions">制作你的海湾</h2>
+  <ol>
+    <li>解压完整仓库，用桌面版 Edge 或 Chrome 打开 <code>workshop.html</code>。选一套出发设定，再试着调色。</li>
+    <li>点「选择 index.html」，选仓库根目录的原版。创作台会在本机校验文件。改过的网页请走源码构建流程。</li>
+    <li>点「预览 3D」并等待载入。调参后再点「更新预览」。在画面内按 <kbd>1</kbd> 跟车，按 <kbd>2</kbd> 进入车厢。停止预览可释放显存。</li>
+    <li>「下载独立网页」保留完整可游览的作品。「导出设置」保存可继续编辑的 JSON。在源码目录可运行 <code>node studio/build.cjs --preset voyage.json</code>。</li>
+  </ol>
+  <p>请保存好设置文件。创作台不会回读修改后的网页。封面、纪念票和取景簿照片沿用原作。</p>
+  <form method="dialog"><button class="primary">开始创作</button></form>
+</dialog>
+</body>
+</html>

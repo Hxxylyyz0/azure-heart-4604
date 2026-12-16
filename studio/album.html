@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>观景图册 · 海湾纪行</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#e6f1f2;--dim:#a1b6bb;--ink:#071117;--sea:#8df8df;--gold:#ffce8f;--margin:clamp(14px,3.1vw,62px);--thumb:clamp(119px,10.8vw,210px);--side:clamp(248px,21.5vw,392px);--gap:clamp(18px,2.6vw,46px)}
+body{--accent:var(--sea);margin:0;min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at 9% 22%,#102730,transparent 60%),var(--ink);color:var(--paper);font:14px/1.55 'Segoe UI','Microsoft YaHei',sans-serif;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+body.print{--accent:var(--gold)}
+body:has(dialog[open]){overflow:hidden}
+body,button,a{-webkit-tap-highlight-color:transparent}
+button,a{font:inherit;color:inherit;cursor:pointer;background:none;border:0;text-decoration:none;padding:0;touch-action:manipulation}
+body :is(button,a):focus-visible{outline:2px solid white;outline-offset:3px}
+button:hover,a:hover{color:var(--accent)}
+header,.stamp,.actions,.line,.eyeline,main,footer,nav,#rolls{display:flex;align-items:center}
+header{padding:16px var(--margin) 10px;gap:clamp(17px,2vw,35px)}
+.stamp{gap:14px;font-size:17px;font-weight:650;letter-spacing:.16em;white-space:nowrap}
+.stamp small{color:var(--sea);font:600 12px/1.25 Consolas,monospace;letter-spacing:.135em}
+.stamp i{width:1px;height:24px;background:#bde9e844}
+header a{color:#c5dae0;font-size:13px;white-space:nowrap;letter-spacing:.04em}
+header a:last-child{border:1px solid #adf6e54f;background:#79f3d412;color:var(--sea);padding:7px 14px;border-radius:7px}
+header a:last-child:hover{background:#98f6df29}
+#rolls{border:1px solid #b0e6e734;padding:3px;border-radius:9px;gap:3px;margin:0 auto;background:#04101680}
+#rolls button{font-size:13px;letter-spacing:.065em;white-space:nowrap;padding:6px 16px;border-radius:6px;color:#abc4c7}
+#rolls small{font:12px Consolas,monospace;letter-spacing:.045em;margin-left:.35em}
+#rolls button[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 14%,#0b1822);color:var(--accent)}
+#rolls button:hover{color:#fff}
+nav{position:relative;gap:clamp(21px,3.3vw,68px);border-bottom:1px solid #96ead126;padding:0 var(--margin);overflow:auto;scrollbar-width:none}
+nav button{position:relative;flex-shrink:0;font-size:14px;letter-spacing:.1em;color:var(--dim);padding:10px 0 13px}
+nav button[aria-pressed=true]{color:var(--accent)}
+nav button[aria-pressed=true]::after{content:"";height:2px;background:var(--accent);position:absolute;bottom:0;left:0;right:0}
+body nav button:focus-visible{outline-offset:-2px}
+main{gap:var(--gap);padding:clamp(15px,2vh,26px) var(--margin);max-width:2080px;margin:auto;justify-content:center}
+figure{margin:0;min-width:0;width:min(calc(100% - var(--side) - var(--gap)),max(58vw,calc(177.778dvh - 390px - var(--thumb))))}
+#mainImage{display:block;position:relative;width:100%;aspect-ratio:16/9;background:#040b10;overflow:hidden;border-radius:6px;cursor:zoom-in}
+#mainImage img{width:100%;height:100%;display:block;object-fit:contain;touch-action:pan-y pinch-zoom}
+.cover{pointer-events:none;position:absolute;bottom:14px;right:16px;background:#03111abc;color:#efffff;padding:3px 11px;border-radius:6px;font-size:12px;letter-spacing:.05em}
+#mainImage:hover .cover{background:#03111ae6}
+aside{flex:0 0 var(--side);min-width:0}
+.eyeline,.actions{justify-content:space-between;gap:8px}
+.eyeline{font:600 12px/1.55 Consolas,monospace;letter-spacing:.12em;color:var(--gold);margin:0 0 13px}
+#marker{margin:0}
+.count{font-weight:400;letter-spacing:.075em;color:var(--dim);white-space:nowrap}
+h1{font-size:clamp(25px,2.18vw,42px);margin:0 0 17px;font-weight:550;line-height:1.38;letter-spacing:.07em;text-wrap:balance;overflow-wrap:anywhere}
+#story{font-size:clamp(14px,1.07vw,18px);color:#c4d8dd;line-height:2;margin:0 0 21px;text-wrap:pretty}
+#hint{color:var(--accent);font-size:13px;border-top:1px solid #d9f8ff21;margin:0;padding:15px 0 0;letter-spacing:.04em}
+.actions{margin-top:clamp(17px,1.85vw,29px)}
+#direct{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;letter-spacing:.04em;white-space:nowrap;background:var(--accent);color:#0a2027;border-radius:7px;min-height:43px;padding:0 clamp(14px,1.1vw,20px)}
+#direct:hover{filter:brightness(1.09)}
+#direct span{font-size:16px}
+#resume{color:#b2c8cc;font-size:12px;margin:11px 0 0}
+kbd{display:inline-block;min-width:1.45em;text-align:center;font:inherit;font-family:Consolas,monospace;background:#97d9dc13;color:var(--paper);border:1px solid #bbf6f046;border-radius:3px}
+#raw{display:inline-flex;align-items:center;color:var(--dim);font-size:12px;letter-spacing:.07em;min-height:33px;margin-top:3px}
+#raw:hover{color:var(--gold)}
+.line{gap:9px}
+.line button,dialog button{display:grid;place-items:center;width:43px;height:43px;border:1px solid #b8dce452;border-radius:50%;background:#04131a99;font-size:20px;color:var(--paper)}
+.line button:hover,dialog button:hover{color:var(--accent);border-color:var(--accent)}
+#reel{display:flex;position:relative;overflow-x:auto;gap:10px;padding:7px var(--margin) 13px;scrollbar-width:thin;scrollbar-color:#54858a #08151b}
+#reel button{position:relative;border-radius:5px;flex-shrink:0;width:var(--thumb);aspect-ratio:16/9;background-image:url("data:image/webp;base64,__PROOF__");background-size:var(--sheet);opacity:.64;border:0;box-shadow:0 1px 12px #0003}
+#reel button[aria-current=true]{opacity:1;outline:2px solid var(--accent);outline-offset:2px}
+#reel button:focus-visible{outline:2px solid #fff;outline-offset:4px}
+#reel button:hover{opacity:1}
+#reel span{position:absolute;bottom:6px;left:6px;display:inline-block;padding:3px 6px;font:11px Consolas,monospace;letter-spacing:.1em;border-radius:3px;background:#000b}
+footer{gap:24px;justify-content:space-between;padding:8px var(--margin) max(12px,env(safe-area-inset-bottom));font-size:12px;color:#9fb4bd;letter-spacing:.08em}
+dialog{margin:auto;padding:0;width:100vw;height:100dvh;max-height:100dvh;max-width:100vw;border:0;background:#01070a;color:#eee;overflow:hidden}
+dialog::backdrop{background:#000}
+#pane{position:absolute;inset:0;overflow:hidden;overscroll-behavior:contain}
+#pane:focus-visible{outline:2px solid white;outline-offset:-2px}
+#max{display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-out;touch-action:pan-y pinch-zoom;user-select:none}
+dialog.detail #pane{overflow:auto;scrollbar-width:thin;scrollbar-color:#658b92 #061017}
+dialog.detail #max{width:var(--pixels);height:calc(var(--pixels) * .5625);min-width:100%;min-height:100%;object-fit:none;cursor:grab;touch-action:auto}
+dialog.detail #max:active{cursor:grabbing}
+dialog button{position:absolute;background:#031016bd;top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right))}
+dialog [data-step]{top:calc(50% - 21px)}
+dialog [data-step="-1"]{left:max(16px,env(safe-area-inset-left));right:auto}
+#pixel{left:max(16px,env(safe-area-inset-left));right:auto;width:auto;padding:0 14px;font-size:13px;letter-spacing:.06em;border-radius:7px}
+#pixel[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+#legend{position:absolute;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-size:13px;color:#efffff;background:#051014bd;padding:6px 16px;border-radius:5px;letter-spacing:.1em;white-space:nowrap;pointer-events:none}
+@media(min-width:851px) and (max-height:800px){
+ figure{width:min(calc(100% - var(--side) - var(--gap)),max(58vw,calc(177.778dvh - 356px - var(--thumb))))}
+ #story{margin-bottom:14px;font-size:14px;line-height:1.8}
+ h1{margin-bottom:10px}
+ .actions{margin-top:15px}
+ nav button{padding-block:7px 10px}
+ #hint{padding-top:11px}
+ .eyeline{margin-bottom:9px}
+}
+@media(max-width:850px){
+ header{padding-block:14px 9px;gap:14px}
+ .stamp{font-size:15px;gap:8px;letter-spacing:.1em}
+ .stamp small{font-size:11px}
+ header a{font-size:12px}
+ header a:last-child{padding:6px 9px}
+ #rolls button{font-size:12px;padding:6px 10px}
+ #rolls small{font-size:11px}
+ main{display:block;padding:16px var(--margin) 10px}
+ figure{width:100%}
+ aside{padding-top:15px}
+ .eyeline{font-size:11px;margin-bottom:6px}
+ h1{font-size:24px;margin-bottom:8px}
+ #story{font-size:14px;line-height:1.75;margin:0 0 13px}
+ #hint{padding-top:10px;font-size:12px}
+ .actions{margin-top:13px}
+ #resume{margin-top:9px}
+ #raw{margin-top:0;min-height:36px}
+ #reel button{width:123px}
+ nav button{font-size:13px;padding:7px 0 11px}
+ footer{font-size:11px;flex-wrap:wrap;gap:6px}
+ footer span:last-child{display:none}
+}
+@media(max-width:667px){
+ .stamp small,.stamp i{display:none}
+ header{gap:11px}
+ .stamp{font-size:14px;letter-spacing:.06em}
+ .cover{font-size:11px;bottom:8px;right:8px}
+ #story{font-size:13px}
+}
+@media(min-width:550px) and (max-width:667px){
+ body:not(.print) nav{justify-content:space-between;gap:9px}
+ body:not(.print) nav button{font-size:12px;letter-spacing:.04em}
+}
+@media(max-width:549px){
+ header{flex-wrap:wrap;gap:10px 12px;padding-block:10px 6px}
+ .stamp{margin-right:auto}
+ #rolls{width:100%;order:4}
+ #rolls button{flex:1;font-size:13px}
+ main{padding-block:12px 6px}
+ #legend{font-size:12px;letter-spacing:.055em}
+ body.print nav{justify-content:space-between;gap:5px}
+ body.print nav button{font-size:clamp(11px,3.45vw,13px);letter-spacing:.035em}
+ body:not(.print) nav{mask-image:linear-gradient(to right,transparent,black 12px,black calc(100% - 12px),transparent)}
+}
+@media(min-width:550px) and (max-width:850px) and (min-height:481px) and (orientation:landscape){
+ main{display:flex;gap:14px}
+ figure{width:calc(100% - clamp(198px,29vw,240px) - 14px)}
+ aside{flex:1;padding-top:0}
+ h1{font-size:21px}
+ #story{font-size:13px;line-height:1.6}
+ #hint{font-size:12px}
+ #direct{font-size:13px;min-height:38px;padding:0 9px}
+ .line button{width:38px;height:38px}
+ .line{gap:7px}
+}
+@media(min-width:550px) and (max-height:480px) and (orientation:landscape){
+ header{padding-block:5px;gap:10px}
+ .stamp small,.stamp i{display:none}
+ header a:last-child{padding:5px 8px}
+ #rolls button{padding:4px 10px}
+ nav button{padding-block:4px}
+ main{display:flex;padding-block:9px;gap:13px}
+ figure{width:calc(100% - clamp(194px,29vw,293px) - 13px)}
+ aside{flex:1;padding-top:0}
+ #story{display:none}
+ .count{margin-left:auto}
+ .line{gap:6px}
+ .line button{width:34px;height:34px}
+ .actions{gap:5px;margin-top:8px}
+ #direct{font-size:12px;min-height:34px;padding:0 8px;gap:5px}
+ h1{font-size:19px;max-width:none;margin-bottom:7px}
+ #hint{font-size:11px;padding-top:6px}
+ .eyeline{font-size:10px;margin-bottom:4px;letter-spacing:.06em}
+ #resume{font-size:11px;margin-top:6px}
+ #raw{font-size:11px;margin-top:1px;min-height:23px}
+}
+@media(min-width:700px) and (max-height:480px) and (orientation:landscape){
+ #story{display:block;font-size:12px;line-height:1.6;margin-bottom:7px}
+}
+@media(forced-colors:active){
+ #direct,header a:last-child,#rolls{border:1px solid ButtonText}
+ #rolls button[aria-pressed=true],nav button[aria-pressed=true]{text-decoration:underline;text-underline-offset:3px}
+ #reel button{opacity:1;border:1px solid ButtonText}
+ #reel button[aria-current=true]{outline:2px solid Highlight}
+ #reel span,.cover,#legend{background:Canvas;color:CanvasText}
+ body :is(button,a):focus-visible,#reel button:focus-visible,#pane:focus-visible{outline:2px dotted Highlight}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="stamp"><small>AZURE HEART<br>NO. 4604</small><i></i>海湾纪行</div>
+ <div id="rolls" role="group" aria-label="切换相册">
+   <button id="scenes" aria-pressed="true">实景 <small>81</small></button>
+   <button id="prints" aria-pressed="false">4K 摄影 <small>32</small></button>
+ </div>
+ <a href="../海湾纪行·实机巡游.mp4">实机巡游</a>
+ <a href="../海上都市.html">进入海上都市 <span aria-hidden="true">↗</span></a>
+</header>
+<nav aria-label="图册章节"></nav>
+<main>
+ <figure><button id="mainImage" aria-label="放大照片" aria-describedby="visual" aria-haspopup="dialog"><img id="photo" alt=""><span class="cover">放大</span></button><figcaption id="visual" hidden></figcaption></figure>
+ <aside>
+  <div class="eyeline"><p id="marker"></p><span class="count"></span></div>
+  <h1 aria-live="polite"></h1>
+  <p id="story"></p>
+  <p id="hint"></p>
+  <div class="actions">
+   <a id="direct" aria-describedby="resume">去拍摄现场 <span aria-hidden="true">↗</span></a>
+   <div class="line"><button data-step="-1" aria-label="上一张" aria-keyshortcuts="ArrowLeft">←</button><button data-step="1" aria-label="下一张" aria-keyshortcuts="ArrowRight">→</button></div>
+  </div>
+  <p id="resume">到达后按 <kbd>P</kbd>，让世界继续运行。</p>
+  <a id="raw"></a>
+ </aside>
+</main>
+<section id="reel" role="toolbar" aria-orientation="horizontal" aria-label="本章照片" aria-describedby="reelKeys"></section>
+<span id="reelKeys" hidden>用左右方向键翻页，Home 和 End 键分别前往这排照片的开头和末尾。</span>
+<footer><span id="summary"></span><span>← →　翻页　　　点照片放大　　　1:1　查看细节　　　Esc　退出大图</span></footer>
+<dialog aria-label="大图">
+ <div id="pane" role="region" aria-label="原寸下可拖动或用方向键上下滚动" tabindex="0"><img id="max" draggable="false" alt=""></div>
+ <button id="pixel" aria-pressed="false" title="原寸下可拖动查看，也可以按住 Shift 配合方向键平移。">1:1 细看</button>
+ <button data-step="-1" aria-label="上一张">←</button>
+ <button data-step="1" aria-label="下一张">→</button>
+ <button id="close" aria-label="退出大图" autofocus>×</button>
+ <div id="legend" aria-live="polite"></div>
+</dialog>
+<script>
+'use strict'
+const {files,scenes,story,hints,visual,chapters,prints,rows,columns}=__DATA__
+const $=s=>document.querySelector(s),pad=v=>String(v).padStart(2,'0')
+const nav=$('nav'),reel=$('#reel'),dialog=$('dialog'),pane=$('#pane'),full=$('#max')
+const order=scenes.flatMap(a=>a[2]),printOrder=prints.map((_,i)=>i+1)
+const cuts=chapters.map(([name,start],i)=>[name,'',printOrder.slice(start-1,(chapters[i+1]?.[1]??(prints.length+1))-1)])
+const volumes=[$('#scenes'),$('#prints')]
+const memory=[60,1]
+let roll=-1,section=-1,now=0,pages=[],sequence=[]
+let detail=false,drag=null,suppressClick=0
+const title=n=>(roll?prints[n-1].file:files[n-1]).slice(3,-4)
+const current=()=>roll?printOrder:pages[section][2]
+const horizontal=(rail,target)=>{
+ if(target)rail.scrollLeft=target.offsetLeft-(rail.clientWidth-target.clientWidth)*.5
+}
+const recenter=()=>{
+ horizontal(nav,nav.children[section])
+ horizontal(reel,reel.children[current().indexOf(now)])
+}
+const rawLabel=()=>roll?'打开原图　3840 × 2160 ↗':'打开原图　1920 × 1080 ↗'
+const centerPixels=()=>{
+ if(!dialog.open)return
+ pane.scrollLeft=detail?(pane.scrollWidth-pane.clientWidth)/2:0
+ pane.scrollTop=detail?(pane.scrollHeight-pane.clientHeight)/2:0
+}
+const setDetail=on=>{
+ detail=on
+ drag=null
+ dialog.classList.toggle('detail',on)
+ $('#pixel').setAttribute('aria-pressed',String(on))
+ $('#pixel').textContent=on?'适应屏幕':'1:1 细看'
+ pane.setAttribute('aria-label',on?'原寸。拖动查看，按住 Shift 配合方向键平移。':'照片全景')
+ centerPixels()
+}
+const syncDialog=(src,description)=>{
+ if(!dialog.open)return
+ if(full.getAttribute('src')!==src){full.src=src;full.alt=description;centerPixels()}
+}
+const writeHash=()=>{
+ const hash='#'+(roll?'print=':'')+now
+ if(location.hash===hash)return
+ try{history.replaceState(null,'',hash)}
+ catch{location.replace(hash)}
+}
+const thumbnails=numbers=>{
+ const buttons=document.createDocumentFragment()
+ for(const n of numbers){
+   const slot=n-1+(roll?files.length:0)
+   const b=document.createElement('button'),tag=document.createElement('span')
+   b.setAttribute('aria-label',pad(n)+'　'+title(n));b.title=title(n)
+   b.style.backgroundPosition=(slot%columns*100/(columns-1))+'% '+(Math.floor(slot/columns)*100/(rows-1))+'%'
+   tag.textContent=pad(n);b.appendChild(tag);b.onclick=()=>show(n)
+   buttons.appendChild(b)
+ }
+ reel.replaceChildren(buttons)
+}
+const show=(n,remember=true)=>{
+ const group=pages.findIndex(a=>a[2].includes(n))
+ if(group<0)return show(roll?1:60,remember)
+ const onReel=reel.contains(document.activeElement),onNav=nav.contains(document.activeElement)
+ now=n;memory[roll]=n
+ const [name,guide,numbers]=pages[group]
+ if(group!==section){
+   const init=section<0
+   section=group
+   Array.from(nav.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===group)))
+   if(!roll||init)thumbnails(current())
+   $('#marker').textContent=(roll?'4K':'CH. '+pad(group+1))+'　/　'+name
+ }
+ const strip=current(),index=strip.indexOf(n),label=title(n)
+ const print=roll?prints[n-1]:null
+ const src=print?'../摄影/'+encodeURIComponent(print.file):encodeURIComponent(files[n-1])
+ $('h1').textContent=label
+ document.title=label+' · '+(roll?'4K 摄影':'观景图册')+' · 海湾纪行'
+ const description=print?print.text:visual[n-1]
+ $('#photo').src=src;$('#photo').alt=description;$('#raw').href=src
+ $('#visual').textContent=description
+ $('#mainImage').setAttribute('aria-label','放大照片　'+label)
+ $('#direct').setAttribute('href','../海上都市.html#'+(roll?'print=':'scene=')+n)
+ $('#story').textContent=!print&&n===numbers[0]?story[group]:description
+ $('#hint').textContent=print?print.time+'　·　'+(print.samples<0?'对焦摄影':'大景深')+'　·　'+Math.abs(print.samples)+' 次采样':hints[n]||guide
+ $('.count').textContent=pad(index+1)+' / '+pad(strip.length)
+ $('.count').setAttribute('aria-label',(roll?'本卷':'本章')+'第 '+(index+1)+' 张，共 '+strip.length+' 张')
+ $('#legend').textContent=(roll?'4K　':'')+pad(n)+'　'+label
+ syncDialog(src,description)
+ Array.from(reel.children).forEach((e,i)=>{
+   e.setAttribute('aria-current',String(i===index));e.tabIndex=i===index?0:-1
+ })
+ if(onReel)reel.children[index].focus({preventScroll:true})
+ if(onNav)nav.children[group].focus({preventScroll:true})
+ recenter()
+ if(remember)writeHash()
+}
+const openRoll=(id,n=memory[id],remember=true)=>{
+ if(id!==roll){
+   roll=id;section=-1;pages=id?cuts:scenes;sequence=id?printOrder:order
+   document.body.classList.toggle('print',!!id)
+   volumes.forEach((button,i)=>button.setAttribute('aria-pressed',String(id===i)))
+   $('#summary').textContent=id?'五段　/　32 张 4K 摄影':'七章　/　81 个实机瞬间'
+   $('#raw').textContent=rawLabel()
+   dialog.style.setProperty('--pixels',id?'3840px':'1920px')
+   reel.setAttribute('aria-label',id?'全部 4K 照片':'本章照片')
+   nav.replaceChildren()
+   for(const [label,,numbers] of pages){
+     const b=document.createElement('button')
+     b.textContent=label;b.onclick=()=>show(numbers[0])
+     if(id)b.title=pad(numbers[0])+' – '+pad(numbers.at(-1))
+     nav.appendChild(b)
+   }
+ }
+ show(n,remember)
+}
+const route=()=>{
+ const match=/^#(?:(scene|print)=)?(\d{1,3})$/.exec(location.hash)
+ if(!match){openRoll(0,60,false);return}
+ openRoll(+(match[1]==='print'),+match[2],false)
+}
+const shift=k=>show(sequence[(sequence.indexOf(now)+k+sequence.length)%sequence.length])
+reel.style.setProperty('--sheet',(columns*100)+'% '+(rows*100)+'%')
+volumes.forEach((b,i)=>b.onclick=()=>openRoll(i))
+for(const b of document.querySelectorAll('[data-step]'))b.onclick=()=>shift(+b.dataset.step)
+const expand=()=>{
+ if(dialog.open)return
+ dialog.showModal();setDetail(false)
+ syncDialog($('#photo').getAttribute('src'),$('#photo').alt)
+}
+$('#mainImage').onclick=e=>{if(!e.detail||performance.now()>=suppressClick)expand()}
+$('#pixel').onclick=()=>setDetail(!detail)
+$('#close').onclick=()=>dialog.close()
+dialog.addEventListener('close',()=>{
+ if(dialog.open)return
+ setDetail(false);full.removeAttribute('src')
+})
+full.onclick=e=>{if(e.detail&&performance.now()<suppressClick)return;if(detail)setDetail(false);else dialog.close()}
+full.addEventListener('pointerdown',e=>{
+ if(!detail||e.pointerType==='touch'||e.button!==0)return
+ full.setPointerCapture(e.pointerId)
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY,l:pane.scrollLeft,t:pane.scrollTop}
+})
+full.addEventListener('pointermove',e=>{
+ if(!drag||e.pointerId!==drag.id)return
+ const dx=e.clientX-drag.x,dy=e.clientY-drag.y
+ if(Math.abs(dx)+Math.abs(dy)>5)drag.moved=true
+ if(drag.moved){pane.scrollLeft=drag.l-dx;pane.scrollTop=drag.t-dy}
+})
+const stopDrag=e=>{
+ if(!drag||e.pointerId!==drag.id)return
+ if(drag.moved)suppressClick=performance.now()+370
+ drag=null
+}
+for(const event of ['pointerup','pointercancel','lostpointercapture'])full.addEventListener(event,stopDrag)
+for(const im of [full,$('#photo')]){
+ let start=null,started=0,drift=0
+ im.addEventListener('touchstart',e=>{
+   start=detail||e.touches.length!==1?null:e.touches[0]
+   started=performance.now();drift=0
+ },{passive:true})
+ im.addEventListener('touchmove',e=>{
+   if(!start||e.touches.length!==1)return
+   const p=e.touches[0]
+   drift=Math.max(drift,Math.hypot(p.clientX-start.clientX,p.clientY-start.clientY))
+ },{passive:true})
+ im.addEventListener('touchcancel',()=>{start=null},{passive:true})
+ im.addEventListener('touchend',e=>{
+   if(!start||detail||e.touches.length)return
+   const pt=e.changedTouches[0],dx=pt.clientX-start.clientX,dy=pt.clientY-start.clientY
+   start=null
+   if(Math.abs(dx)>42&&Math.abs(dx)>1.25*Math.abs(dy)){
+     if(e.cancelable)e.preventDefault()
+     suppressClick=performance.now()+370;shift(dx>0?-1:1)
+   }else if(drift<9&&Math.hypot(dx,dy)<9&&performance.now()-started<540){
+     // Don't send a second synthetic click to what used to be under the
+     // finger before the dialog opened or closed.
+     if(e.cancelable)e.preventDefault()
+     suppressClick=performance.now()+370
+     if(im===full)dialog.close();else expand()
+   }
+ },{passive:false})
+}
+window.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||e.defaultPrevented)return
+ if(dialog.open&&detail&&e.shiftKey&&e.key.startsWith('Arrow')){
+   e.preventDefault()
+   pane.scrollLeft+=((e.key==='ArrowRight')-(e.key==='ArrowLeft'))*pane.clientWidth*.23
+   pane.scrollTop+=((e.key==='ArrowDown')-(e.key==='ArrowUp'))*pane.clientHeight*.23
+   return
+ }
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();shift(e.key==='ArrowRight'?1:-1)}
+ if((e.key==='Home'||e.key==='End')&&(dialog.open||reel.contains(document.activeElement))){
+   e.preventDefault();show(current().at(e.key==='Home'?0:-1))
+ }
+})
+window.addEventListener('hashchange',route)
+window.addEventListener('resize',recenter)
+// Keep both film positions in this history entry only. A fresh tab still
+// opens at the requested hash without using local storage or a network.
+for(const id of ['raw','direct']){
+ $('#'+id).addEventListener('click',e=>{
+   if(e.defaultPrevented||e.ctrlKey||e.shiftKey||e.altKey||e.metaKey||e.button)return
+   try{history.replaceState({roll,now,positions:memory.slice(),returnTo:id},'',location.href)}catch{}
+ })
+}
+window.addEventListener('pageshow',e=>{
+ const s=history.state
+ if(!s||s.roll!==roll||s.now!==now||!['raw','direct'].includes(s.returnTo))return
+ if(!e.persisted&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')return
+ if(order.includes(s.positions?.[0])&&printOrder.includes(s.positions?.[1])){
+   memory[0]=s.positions[0];memory[1]=s.positions[1]
+ }
+ $('#'+s.returnTo).focus({preventScroll:true})
+ recenter()
+})
+route()
+</script>
+</body>
+</html>

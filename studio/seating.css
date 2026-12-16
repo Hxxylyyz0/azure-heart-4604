@@ -1,0 +1,258 @@
+/* A paper ticket sits above the sea, independent of the 3D render resolution. */
+#berth {--ink:#103a55;--accent:#006d89;--tint:#e1f2f5;--gold:#e2a648;
+  border:0;padding:0;max-height:calc(100dvh - 22px);max-width:none;width:min(1064px,calc(100vw - 44px));color:var(--ink);border-radius:23px;background:#fffcf4;box-shadow:0 16px 90px #001c4073;overflow:auto;letter-spacing:.025em;scrollbar-width:thin}
+#berth::backdrop{background:rgba(0,29,53,.57);backdrop-filter:blur(4px)}
+#berth[open]{animation:ticketUp .22s ease-out}
+@keyframes ticketUp{from{opacity:0;transform:translateY(9px)}}
+#berth.metro{--accent:#007770;--tint:#daf2ec}
+.ticket-grid{display:grid;grid-template-columns:24% minmax(0,1fr);min-height:374px}
+.ticket-stub{background:radial-gradient(at 0 80%,#066688 0%,transparent 69%),linear-gradient(164deg,#092e55,#0d557a);display:flex;flex-direction:column;justify-content:center;color:white;position:relative;padding:30px 26px 27px;overflow:hidden}
+.metro .ticket-stub{background:linear-gradient(147deg,#14395e,#057a79)}
+.ticket-stub:before,.ticket-stub:after{content:"";position:absolute;right:-9px;width:19px;height:19px;background:#fffcf4;border-radius:50%}
+.ticket-stub:before{top:-8px}.ticket-stub:after{bottom:-8px}
+.ticket-line{color:#9cebee;font:600 11px/1.25 "Segoe UI",Arial;letter-spacing:.15em}
+.ticket-stub h2{font:700 clamp(24px,2.4vw,34px)/1.3 var(--serif);letter-spacing:.15em;margin:10px 0 6px}
+.ticket-stub p{font-size:13px;color:#e7f9fc;margin:0;line-height:1.6}
+.ticket-train{display:block;flex:1 1 auto;position:relative;left:-27px;width:calc(100% + 54px);min-height:115px;max-height:175px;margin:auto 0}
+.ticket-stub .ticket-sky,.metro .ticket-stub .ticket-azure{display:none}
+.metro .ticket-stub .ticket-sky{display:inline}
+.ticket-bottom{border-top:1px dashed #a1ecec91;padding-top:16px;display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;white-space:nowrap}
+.ticket-bottom span{font-size:12px;color:#b3ebee}
+.ticket-bottom strong{color:#ffe2a1;font-size:15px;letter-spacing:.05em;font-variant-numeric:tabular-nums}
+.ticket-body{padding:24px clamp(16px,2.2vw,36px) 21px;display:flex;flex-direction:column}
+.ticket-body header,.ticket-body footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ticket-body h3{font:700 22px var(--serif);letter-spacing:.12em;margin:0}
+#seatClose{background:#e9f0ed;border-radius:50%;color:#225365;width:32px;height:32px}
+#berth button:focus-visible{outline:3px solid #e19b30;outline-offset:2px;z-index:1}
+#seatCars{display:flex;align-items:center;justify-content:space-between;gap:6px;position:relative;margin:17px 0 20px}
+#seatCars button{border-radius:7px;height:36px;background:#eef1ed;flex:1;min-width:0;font-size:13px;letter-spacing:.05em;font-weight:600;white-space:nowrap}
+#seatCars button[aria-pressed=true],#seatStand,#seatClose:hover{color:white;background:var(--accent)}
+#seatCars button:hover:not([aria-pressed=true]){background:#c6e6e5}
+.ticket-map{position:relative;flex:1;display:flex;justify-content:center;flex-direction:column;gap:8px}
+#seatToA,#seatToB{text-align:center;display:flex;align-items:center;justify-content:center;gap:9px;color:#507688;font-size:12px;letter-spacing:.09em}
+#seatToA:before,#seatToA:after,#seatToB:before,#seatToB:after{content:"";height:3px;flex:1;background:repeating-linear-gradient(90deg,#92bdc9 0 20px,transparent 20px 27px);border-radius:5px;opacity:.65}
+#seatLayout{--span:14;display:grid;position:relative;grid-template-columns:repeat(var(--span),minmax(0,1fr));grid-template-rows:repeat(2,34px) 22px repeat(2,34px);gap:5px 4px;background:#f2f2eb;padding:10px;border:1px solid #d3dedc;border-radius:19px}
+#seatLayout .chair{grid-row:var(--y);grid-column:var(--n);background:var(--tint);color:#125671;letter-spacing:.018em;font:650 13px/1 "Segoe UI",Arial;min-width:0;border:1px solid #87b8be;border-radius:6px}
+#seatLayout .odd{border-left:4px solid #78aaae;margin-right:2px}
+#seatLayout .even{border-right:4px solid #78aaae;margin-left:2px}
+#seatLayout .chair:hover{background:#b3e8e2;transform:translateY(-1px);color:#073e52}
+#seatLayout .chair[aria-pressed=true]{background:var(--accent);color:white;border-color:#064861;box-shadow:0 0 0 2px #ffc566}
+#seatLayout .roadway{grid-row:3;grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;color:#65848b;font-size:11px;letter-spacing:.12em;pointer-events:none}
+#seatLayout .roadway:before{content:"← 车头"}#seatLayout .roadway:after{content:"车尾"}
+#seatLayout .roadway i{flex:1;height:1px;border-bottom:1px dashed #adbfbf;margin:0 12px}
+#seatLayout .seatDoor{grid-area:1/5/4/6;display:grid;place-items:center;font-size:12px;color:#436973;background:#e0e6df;border-radius:6px;writing-mode:vertical-rl;letter-spacing:.12em}
+#berth.metro #seatLayout{grid-template-rows:46px 32px 46px;gap:10px 6px}
+#berth.metro #seatLayout .roadway{grid-row:2}
+#berth.metro #seatLayout .chair{border:1px solid #7ab1ac;margin:0;border-top-width:4px}
+#berth.metro #seatLayout .chair.a{border-width:1px 1px 4px}
+.ticket-body footer{margin-top:19px;border-top:1px dashed #b3cece;padding-top:16px}
+#seatTip{font-size:12px;color:#416677;line-height:1.65}
+#seatStand{height:34px;border-radius:18px;padding:0 17px;white-space:nowrap;flex-shrink:0;font-size:13px}
+#seatStand:hover{background:#064056}
+#seatMark{position:absolute;z-index:3;pointer-events:none;border-radius:20px;background:#073651e8;box-shadow:0 3px 18px #00244444;border:1px solid #a1fbedca;color:#fff;padding:7px 13px;font-size:12px;white-space:nowrap;transform:translate(-50%,-135%)}
+#seatMark:after{content:"";width:6px;height:6px;position:absolute;bottom:-3px;left:calc(50% - 3px);border-radius:50%;background:#98ffea}
+.clean #seatMark{display:none}
+#views #keepsake{color:#ffe1a1;gap:5px;font-weight:600}
+#views #keepsake svg{width:16px;height:16px}
+#views #keepsake:hover{background:#ffe6b52c}
+@media(max-width:400px){#views #keepsake svg{display:none}}
+#views button[data-seating]{color:#083d50;background:#a6f4de;font-weight:600;gap:6px}
+#views button[data-seating]:hover{background:#e3fff6}
+#views button[data-seating] svg{width:16px;height:16px}
+#views[data-compact] button{padding-inline:10px}
+#views[data-compact] .live{letter-spacing:.015em;min-width:max-content}
+@media(max-width:999px){
+  .ticket-grid{grid-template-columns:1fr}.ticket-stub{display:grid;grid-template-columns:1fr auto;column-gap:15px;padding:17px 23px;justify-items:start;align-items:center}
+  .ticket-line{grid-column:1}.ticket-stub h2{margin:4px 0;font-size:22px}.ticket-stub p{grid-column:1}
+  .ticket-train{position:absolute;left:34%;width:28%;height:109px;bottom:-4px;opacity:.75}
+  .ticket-bottom{grid-column:2;grid-row:1 / 4;flex-direction:column;align-items:flex-end;border:0;padding:0}
+  .ticket-stub:before{top:auto;left:-9px;bottom:-8px}.ticket-body{padding:16px 21px}
+  #seatLayout .chair{font-size:12px}#berth{width:min(845px,calc(100vw - 24px))}
+}
+@media(max-width:709px) and (orientation:portrait), (max-width:588px){
+  #berth{width:min(418px,calc(100vw - 22px));border-radius:17px}
+  .ticket-grid{min-height:0}.ticket-body{padding:12px 16px 15px}
+  .ticket-train{display:none}.ticket-stub{padding:14px 16px 12px}
+  .ticket-stub h2{font-size:19px}.ticket-stub p,.ticket-bottom span{font-size:11px}.ticket-line{font-size:9px}
+  .ticket-bottom strong{font-size:13px}.ticket-body h3{font-size:17px}
+  #seatCars{margin:8px 0 13px;gap:4px}#seatCars button{height:32px;font-size:12px}
+  #seatLayout{grid-template-columns:1fr 1fr 32px 1fr 1fr;grid-template-rows:repeat(var(--span),clamp(27px,calc((100dvh - 366px) / 14),40px));gap:4px;padding:9px;flex:1}
+  #seatLayout .chair{grid-row:var(--n);grid-column:var(--x);font-size:12px}
+  #seatLayout .chair.odd{border-width:3px 1px 1px;margin:0 0 1px}
+  #seatLayout .chair.even{border-width:1px 1px 3px;margin:1px 0 0}
+  .ticket-map{flex-direction:row;align-items:stretch;gap:6px}
+  #seatToA,#seatToB{writing-mode:vertical-rl;font-size:11px}#seatToA:before,#seatToA:after,#seatToB:before,#seatToB:after{width:3px;height:auto;background:repeating-linear-gradient(0deg,#92bdc9 0 20px,transparent 20px 27px)}
+  #seatLayout .roadway{grid-area:1/3/-1/4;writing-mode:vertical-rl}
+  #seatLayout .roadway:before{content:"↑ 车头";text-orientation:upright}
+  #seatLayout .roadway i{width:1px;border-left:1px dashed #adc0c0;margin:11px 0}
+  #berth.metro #seatLayout{grid-template-columns:1fr 39px 1fr;grid-template-rows:repeat(9,clamp(31px,calc((100dvh - 386px) / 9),50px));gap:7px 10px}
+  #berth.metro #seatLayout .roadway{grid-area:1/2/-1/3}
+  #seatLayout .seatDoor{grid-area:5/1/6/4;writing-mode:horizontal-tb}
+  #berth.metro #seatLayout .chair{border-width:1px 4px 1px 1px}
+  #berth.metro #seatLayout .chair.a{border-width:1px 1px 1px 4px}
+  .ticket-body footer{margin-top:12px;padding-top:11px}#seatTip{font-size:11px}
+}
+@media(max-height:600px) and (orientation:landscape) and (min-width:589px){
+  #berth .ticket-grid{grid-template-columns:1fr;min-height:0}.ticket-stub{display:flex;flex-direction:row;justify-content:space-between;padding:8px 14px;gap:12px}
+  .ticket-stub h2{font-size:17px;margin:0}.ticket-bottom{padding:0;border:0;flex-direction:row}
+  .ticket-stub p,.ticket-bottom strong{font-size:12px}.ticket-line,.ticket-train{display:none}
+  .ticket-body{padding:7px 14px 10px}.ticket-body header{position:absolute;top:42px;right:12px}
+  .ticket-body h3{display:none}#seatCars{margin:0 42px 6px 0}#seatCars button{height:29px}
+  #seatLayout{gap:3px;padding:5px;grid-template-rows:28px 28px 14px 28px 28px}
+  #seatLayout .chair{font-size:11px;margin:0}.ticket-map{gap:3px}
+  #seatToA,#seatToB,#seatTip{font-size:11px}
+  .ticket-body footer{margin-top:8px;padding-top:6px}#seatStand{height:29px}
+}
+
+#dispatch{border:1px solid #e6fffd;max-height:calc(100dvh - 24px);width:min(644px,calc(100vw - 24px));max-width:none;padding:0;background:#f2f8fa;color:#0c3555;border-radius:19px;box-shadow:0 21px 68px #02294e61;letter-spacing:.03em;overflow:auto;scrollbar-width:thin}
+#dispatch[open]{animation:ticketUp .24s ease-out}
+#dispatch::backdrop{background:#0323428f;backdrop-filter:blur(5px)}
+#dispatch header,#dispatch footer{display:flex;align-items:center;justify-content:space-between;padding:20px 24px}
+#dispatch header{color:white;background:repeating-radial-gradient(circle at 83% 145%,transparent 0 23px,#c4fffe27 24px,transparent 25px),linear-gradient(140deg,#0c3356,#006b82)}
+#dispatch h2{font:700 24px var(--serif);letter-spacing:.14em;margin:5px 0 0}
+#dispatch header small{font:600 10px 'Segoe UI',Arial;letter-spacing:.16em;color:#9aeee5}
+#dispatch .dispatch-close{background:#ffffff20;width:34px;height:34px;border-radius:50%}
+.dispatch-close svg{width:19px;height:19px}
+#dispatch nav{display:flex;gap:5px;margin:18px 19px 0;background:#e2eef2;border-radius:24px;padding:4px}
+#dispatch nav button{height:33px;flex:1;color:#466777;font-size:14px;border-radius:22px}
+#dispatch nav button[aria-pressed=true],#dispatch nav button:hover{background:#0c5977;color:white;font-weight:600}
+#dispatch button:focus-visible{outline:3px solid #faa94a;outline-offset:2px}
+.dispatch-route{margin:13px 25px 9px;display:flex;align-items:center;gap:15px;justify-content:space-between}
+.dispatch-route button{font-weight:bold;font-size:15px;min-height:34px;letter-spacing:.04em;gap:7px}
+.dispatch-route button:after{content:"›";font-size:17px;color:#00847f;margin-bottom:2px}
+.dispatch-route button:hover{color:#128d95}
+.dispatch-route b{display:flex;flex:1;align-items:center;gap:9px}
+.dispatch-route i{flex:1;border-top:1px dashed #6eaebb}
+.dispatch-route svg{width:25px;color:#0a9498}
+#dutyList{display:grid;gap:7px;margin:0 18px}
+#dispatch .craft{display:grid;grid-template-columns:36% 21% 43%;background:white;border:1px solid #d2e5e7;align-items:center;padding:9px 10px;border-radius:12px}
+#dispatch .craft.onCall{background:#fbfffe;border-color:#86cec9}
+#dispatch .craftName{display:flex;align-items:center;justify-content:start;gap:11px;text-align:left;padding:4px;border-radius:7px}
+#dispatch .craftName svg{width:53%;max-width:100px;height:57px}
+#dispatch .craftName span,#dispatch .phase{display:flex;flex-direction:column;gap:5px;white-space:nowrap}
+#dispatch .craftName b{font-weight:700;font-size:16px;letter-spacing:.08em}
+#dispatch .craftName small{color:#53798a;font:600 11px "Segoe UI",Arial}
+#dispatch .phase{text-align:center;font-size:12px;font-variant-numeric:tabular-nums}
+#dispatch .phase b{color:#456475}
+#dispatch .phase time{font:13px Consolas,monospace;color:#527585}
+#dispatch .onCall .phase b{color:#007a6f}
+#dispatch .onCall .phase b:before{content:'';display:inline-block;vertical-align:2px;width:6px;height:6px;background:#0eb7ab;border-radius:50%;margin-right:5px}
+#dispatch .quick{display:flex;gap:5px;justify-content:flex-end}
+#dispatch .quick button{flex:1;max-width:67px;font-size:13px;color:#0f5270;background:#e9f3f5;padding:10px 0;border-radius:7px;white-space:nowrap}
+#dispatch .quick button:hover,#dispatch .craftName:hover{background:#cdf2ef}
+#dispatch footer{flex-wrap:wrap;gap:8px;padding:15px 22px 19px;color:#527181;font-size:12px}
+#dispatch footer button{color:#fff;background:#075e78;height:34px;border-radius:18px;gap:9px;padding:0 17px}
+#dispatch footer button:hover{background:#008788}
+#views #timetable{background:#aeffea;color:#094361}
+@media(max-width:610px){
+ #dispatch .craft{grid-template-columns:65% 35%;padding:5px 9px 9px}
+ #dispatch .craftName svg{height:42px;width:41%}
+ #dispatch .craftName b{font-size:14px}#dispatch .craftName span,#dispatch .phase{gap:3px}
+ #dispatch .quick{grid-column:1/-1;margin-top:3px}#dispatch .quick button{max-width:none;padding:7px 0;font-size:12px}
+ #dispatch nav{gap:2px;margin:11px 10px 0}#dispatch nav button{font-size:12px;height:31px}
+ #dispatch .dispatch-route{margin:5px 16px;gap:9px}
+ #dispatch .dispatch-route button{font-size:12px;letter-spacing:0;gap:3px}#dispatch .dispatch-route svg{width:17px}
+ #dutyList{margin:0 10px}#dispatch header{padding:14px 18px}#dispatch h2{font-size:19px}
+ #dispatch footer{padding:12px 15px 15px;font-size:11px}#dispatch footer button{width:100%}
+}
+@media(max-width:350px){.dispatch-route b i{display:none}#dispatch .craftName small{font-size:10px}#dispatch .craftName{gap:6px}#dispatch nav button{font-size:11px}}
+@media(max-width:540px) and (min-height:530px){
+ #views[data-compact] button{padding-inline:9px;flex-shrink:0}
+ #views[data-compact]:has(#timetable),#views[data-compact]:has(#toIsland),#views[data-compact]:has(#chooseSeat):has(.live){flex-wrap:wrap;justify-content:center;gap:1px 2px;border-radius:17px;width:max-content}
+ #views[data-compact] .live:has(+ #timetable),#views[data-compact] .live:has(+ #chooseSeat),#views[data-compact]:has(#toIsland) .live{flex-basis:100%;text-align:center;margin:4px 0 1px}
+ #views[data-compact]:has(#timetable) button,#views[data-compact]:has(#toIsland) button{font-size:11px;padding-inline:7px}
+}
+
+#watchbook{border:none;color:#123b52;background:#f7fcfa;box-shadow:0 18px 83px #092a487d;border-radius:21px;width:min(1020px,calc(100vw - 44px));max-width:none;max-height:calc(100dvh - 30px);overflow:auto;scrollbar-width:thin;padding:22px 25px 16px}
+#watchbook[open]{animation:ticketUp .26s ease-out}
+#watchbook::backdrop{background:#031c38a6;backdrop-filter:blur(5px)}
+#watchbook button:focus-visible{outline:3px solid #eead49;outline-offset:1px}
+#watchbook header,#watchbook footer,#watchbook nav span{display:flex;align-items:center;justify-content:space-between}
+#watchbook header{margin-bottom:15px}
+#watchbook h2{margin:4px 0 0;letter-spacing:.15em;font:700 24px var(--serif)}
+#watchbook header small{font:650 11px "Segoe UI",Arial;letter-spacing:.22em;color:#16768a}
+#watchbook header button{width:33px;height:33px;border-radius:50%;background:#e2f0ee}
+#watchbook header svg{width:18px;height:18px}
+#watchbook nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+#watchbook nav button{flex-direction:column;align-items:stretch;text-align:left;background:#fff;justify-content:start;border:1px solid #cedfdf;overflow:hidden;min-width:0;border-radius:12px;padding-bottom:12px}
+#watchbook nav button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #167890;border-color:#167890;background:#eaf9f7}
+#watchbook nav button:hover{transform:translateY(-2px);box-shadow:0 4px 12px #0b375622;border-color:#249492}
+#watchbook nav img{display:block;width:100%;aspect-ratio:1.6;object-fit:cover;background:#b1deef}
+#watchbook nav span{margin:11px 13px 5px;gap:10px;flex-direction:row-reverse}
+#watchbook nav b{font:700 17px var(--serif);letter-spacing:.07em}
+#watchbook nav em{font:600 12px "Segoe UI",sans-serif;letter-spacing:.08em;color:#237089}
+#watchbook nav small{font-size:12px;color:#426575;line-height:1.58;margin:0 13px}
+#watchbook footer{margin-top:15px;font-size:12px;gap:12px;color:#426575}
+#watchbook footer button{background:#094e6b;flex-shrink:0;color:white;border-radius:19px;height:33px;padding:0 16px}
+#watchbook footer button:hover{background:#007b87}
+#views #collection{color:#0b3d56;background:#a7f2e6}
+@media(max-width:762px){
+ #watchbook{padding:15px 14px;width:min(512px,calc(100vw - 22px))}
+ #watchbook h2{font-size:19px}#watchbook header{margin-bottom:12px}
+ #watchbook nav{grid-template-columns:1fr 1fr;gap:9px}
+ #watchbook nav button{padding:0 0 7px}#watchbook nav span{margin:7px 9px 0;gap:2px}
+ #watchbook nav small{display:none}
+ #watchbook nav b{font-size:14px}#watchbook nav img{aspect-ratio:1.67}
+ #watchbook footer{margin-top:11px;font-size:11px}
+}
+@media(max-width:540px) and (min-height:530px){
+ #views[data-compact]:has(#collection){flex-wrap:wrap;justify-content:center;gap:1px 2px;border-radius:17px;width:max-content}
+ #views[data-compact]:has(#collection) .live{flex-basis:100%;text-align:center;margin:4px 0 1px}
+}
+@media(max-width:440px) and (max-height:724px){
+ #berth .ticket-body header{position:sticky;top:-12px;background:#fffcf4;z-index:3;padding:7px 0}
+ #berth #seatCars{position:sticky;top:33px;z-index:3;background:#fffcf4;margin:4px 0 9px;padding-bottom:5px}
+ #berth #seatLayout{grid-template-rows:repeat(var(--span),29px)}
+ #berth .ticket-body footer{position:sticky;z-index:3;bottom:-15px;background:#fffcf4;padding-block:10px;box-shadow:0 -8px 11px #fffcf499}
+}
+@media(max-height:500px) and (min-width:763px){
+ #watchbook{padding:13px 18px}
+ #watchbook nav small{display:none}
+ #watchbook nav{gap:9px}
+ #watchbook nav button{padding-bottom:8px}
+ #watchbook nav img{height:clamp(68px,calc((100dvh - 244px)/2),155px);width:100%;object-fit:cover;object-position:50% 48%}
+ #watchbook nav span{margin:6px 11px 0}#watchbook nav b{font-size:14px}
+ #watchbook h2{font-size:19px}#watchbook header{margin-bottom:10px}
+ #watchbook footer{margin-top:8px}
+}
+#atlas .bases time{font-size:12px;font-family:inherit}
+#atlas .bases button{min-height:34px}
+@media(min-width:650px) and (max-width:830px){
+ #atlasTabs button{padding-inline:6px;letter-spacing:0;font-size:11px}
+ #atlas h2{font-size:17px;white-space:nowrap}
+ #atlasTime{font-size:12px;white-space:nowrap}
+ #atlas header{gap:7px;padding-inline:11px}
+}
+@media(max-width:410px){#atlasTabs button{font-size:11px;letter-spacing:0}}
+/* Keep the export action and the last cab control fully on the phone. */
+@media(max-width:466px) and (min-height:530px){
+ #views[data-compact]:has(#chooseSeat) button{letter-spacing:0;padding-inline:6px}
+ #views[data-compact]:has(#chooseSeat):not(:has(.live)){flex-wrap:wrap;justify-content:center;gap:1px 0;border-radius:17px;width:max-content}
+}
+@media(max-width:382px) and (min-height:530px){
+ #views[data-compact]:has(#keepsake):not(:has(.live)){display:grid;grid-template-columns:max-content max-content max-content;gap:2px;justify-content:center;max-width:calc(100vw - 18px)}
+ #views[data-compact]:has(#keepsake):not(:has(.live)) button{padding-inline:10px}
+ #views[data-compact]:has(#keepsake) #chooseSeat svg{display:none}
+}
+/* City guide and narrow flight strips */
+@media(min-width:901px) and (max-height:520px) and (min-height:344px){#views{top:calc(var(--top) + 57px)}}
+#guide footer{padding:10px 18px}
+#guide footer button{min-height:29px;gap:5px}
+#guide footer button:hover{color:#07816d}
+#guide #controlsLink[aria-pressed=true]{color:#086f65;font-weight:700}
+#guide .manual{margin:6px 7px}
+#guide .manual div{display:grid;grid-template-columns:76px 1fr;align-items:start;padding:11px 2px;gap:3px}
+#guide .manual div+div{border-top:1px solid #cadde885}
+#guide .manual dt{text-align:left}
+#guide .manual kbd{display:inline-block;min-width:30px;color:#115273;background:#e2eff6;box-shadow:0 1.6px 0 #b8d3de;border-radius:6px;padding:5px 7px;text-align:center;font:600 11px 'Segoe UI',sans-serif}
+#guide .manual dd{margin:0}
+#guide .manual b{font-size:14px}
+#guide .manual small{line-height:1.5}
+#route #place{max-width:9em;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+#route small>span{white-space:nowrap}
+@media(max-width:420px){#guide footer{padding:8px 11px}#guide footer button{font-size:11px;gap:4px}#guide footer svg{width:14px}}
+@media(max-width:353px){#guide footer button svg{display:none}#guide .manual div{grid-template-columns:68px 1fr}}
+@media(max-width:600px){#views:has(#flightState){flex-wrap:wrap;justify-content:center;gap:1px;border-radius:18px;width:max-content}#views #flightState{flex-basis:100%;padding:4px 9px 1px;text-align:center}}
+
+
+

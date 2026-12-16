@@ -1,0 +1,10 @@
+* text=auto eol=lf
+# These two preserve the exact bytes of the standalone edition.
+/index.html -text linguist-generated=true
+/studio/main.js -text
+/studio/three.min.js -text linguist-vendored=true
+/studio/relief.js linguist-generated=true
+/studio/strandlight.js linguist-generated=true
+*.png binary
+*.webp binary
+*.jpg binary
